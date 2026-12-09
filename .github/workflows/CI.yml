@@ -173,6 +173,7 @@ jobs:
     name: Publicar imagenes en Docker Hub
     needs: [build, acceptance]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/examen-transversal' && vars.DOCKERHUB_ENABLED == 'true'
+    environment: examen-pruebas
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

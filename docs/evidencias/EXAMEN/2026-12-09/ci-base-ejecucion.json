@@ -1,0 +1,82 @@
+{
+  "id": 48326791536,
+  "commit": "f4606f335b59c13b10a2c2be075a805c41920e21",
+  "rama": "examen-transversal",
+  "estado": "failure",
+  "url": "https://github.com/SebaOre/Devops_Ev-2/actions/runs/48326791536",
+  "jobs": [
+    {
+      "nombre": "Validar y probar microservicios",
+      "resultado": "failure",
+      "pasos": [
+        {
+          "nombre": "Set up job",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Descargar repositorio",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Configurar Python",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Instalar dependencias",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Validar sintaxis Python",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Ejecutar pruebas y verificar cobertura minima del 90 por ciento",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Auditar dependencias y bloquear si hay vulnerabilidades",
+          "resultado": "failure"
+        },
+        {
+          "nombre": "Verificar estructura",
+          "resultado": "skipped"
+        },
+        {
+          "nombre": "Guardar reportes de pruebas y dependencias",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Informar fallo de calidad o dependencias",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Post Configurar Python",
+          "resultado": "skipped"
+        },
+        {
+          "nombre": "Post Descargar repositorio",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Complete job",
+          "resultado": "success"
+        }
+      ]
+    },
+    {
+      "nombre": "SonarQube - Quality Gate",
+      "resultado": "skipped",
+      "pasos": []
+    },
+    {
+      "nombre": "Construir y empaquetar imagenes",
+      "resultado": "skipped",
+      "pasos": []
+    },
+    {
+      "nombre": "Desplegar y verificar entorno simulado",
+      "resultado": "skipped",
+      "pasos": []
+    }
+  ]
+}

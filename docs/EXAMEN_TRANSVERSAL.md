@@ -83,6 +83,25 @@ Learner Lab; no se reutilizan como vigentes las credenciales temporales de la EP
 
 ## Evidencias del diagnóstico
 
+### Primera ejecución de Actions
+
+El commit `f4606f335b59c13b10a2c2be075a805c41920e21` generó estas ejecuciones:
+
+- [Validación de manifiestos: aprobada](https://github.com/SebaOre/Devops_Ev-2/actions/runs/48326791550).
+- [CI principal: bloqueado por la auditoría](https://github.com/SebaOre/Devops_Ev-2/actions/runs/48326791536).
+
+En el CI principal aprobaron la instalación, la sintaxis y las pruebas. La
+auditoría de herramientas encontró hallazgos en `filelock 4.2.4`; las auditorías
+de los locks de usuarios y estadísticas no registraron vulnerabilidades en esa
+ejecución. SonarQube, construcción y despliegue quedaron bloqueados por sus
+dependencias de calidad. Este resultado demuestra un bloqueo real y se conserva,
+sin presentarlo como una ejecución completa aprobada.
+
+Se actualizó la dependencia de herramientas a `filelock 4.3.0`, con wheel y hash
+verificados contra los [metadatos de PyPI](https://pypi.org/project/filelock/4.3.0/).
+La aprobación completa debe acreditarse con la nueva ejecución de CI; no se
+infiere únicamente de haber modificado el lock.
+
 La carpeta [evidencias/EXAMEN/2026-12-09](evidencias/EXAMEN/2026-12-09/) conserva
 el inventario de configuración de GitHub, los reportes JUnit y de cobertura
 de esta revisión y las comprobaciones locales. El inventario contiene nombres y

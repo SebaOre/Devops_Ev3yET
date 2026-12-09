@@ -35,12 +35,13 @@ ni redistribuir los porcentajes de la presentación.
 - [x] **Istio, Kiali, Prometheus y CloudWatch implementados en la EP3**, con once capturas reales y registros de métricas, logs y funcionamiento.
 - [x] **Limpieza de la EP3 verificada el 30 de noviembre** y conservada en [sus registros](evidencias/EP3/limpieza/20261130T202647Z/resultado.json). El entorno de esa demostración fue eliminado; sus evidencias son históricas, no un despliegue activo del examen.
 - [x] **Activación de Actions para la rama del examen y hotfix** incorporada en los filtros de los workflows. El CI también acepta pull requests hacia `examen-transversal`; se conservan los eventos de `develop` y los pull requests a `main`.
+- [x] **Ejecución base del examen aprobada**, commit `1f436ee53b6598742ca114367716c8a691365029`: pruebas y auditorías, SonarQube, construcción y despliegue con Compose. El [run 48327639121](https://github.com/SebaOre/Devops_Ev-2/actions/runs/48327639121) conserva su trazabilidad y el reporte confirma la limpieza del entorno temporal.
 
 ## Lo que falta para completar el examen
 
 ### Pipeline, imágenes y despliegue
 
-- [ ] Ejecutar y conservar una ejecución completa de Actions del examen, asociada al SHA de esta rama. Resolver cualquier fallo actual de pruebas, dependencias o SonarQube.
+- [ ] Mantener las validaciones aprobadas al incorporar los requisitos restantes y conservar la ejecución final del examen. La ejecución base con Compose ya está aprobada; todavía no incluye publicación en Docker Hub ni despliegue Kubernetes desde CI.
 - [ ] Ejecutar las pruebas unitarias y de integración **dentro de un contenedor**. Actualmente `validate` ejecuta PyTest directamente en el runner.
 - [ ] Añadir escaneo de las imágenes construidas, además de la auditoría de dependencias, y bloquear la entrega ante hallazgos críticos según una política explícita.
 - [ ] Añadir un control reproducible de secretos en CI y conservar su reporte, complementando la protección que ya aplica GitHub.
@@ -61,7 +62,7 @@ ni redistribuir los porcentajes de la presentación.
 
 ### Trazabilidad, auditoría y documentación final
 
-- [ ] Evidenciar cambios nuevos del examen mediante ramas `feature/examen-*` y `hotfix/examen-*`, pull requests hacia `examen-transversal` y revisiones reales.
+- [ ] Aplicar el flujo documentado a los cambios restantes y conservar sus pull requests y revisiones reales. Los PR del semestre ya acreditan una funcionalidad y un hotfix; no se presentan como cambios nuevos del examen.
 - [ ] Mapear los controles de seguridad y auditoría a referencias técnicas concretas, con scripts, reportes y criterios de bloqueo. No declarar certificaciones ni cumplimiento legal que no se haya evaluado.
 - [ ] Consolidar el README final del examen con arquitectura, flujo de ramas, etapas del pipeline, ejecución local y evidencias enlazadas por commit.
 - [ ] Añadir decisiones, conclusiones y aportes de cada integrante a partir del trabajo efectivamente realizado; no inventar intervenciones o revisiones.
@@ -69,7 +70,7 @@ ni redistribuir los porcentajes de la presentación.
 
 ## Orden de implementación
 
-1. Obtener una ejecución base del examen y cerrar las convenciones de colaboración.
+1. Obtener una ejecución base del examen y cerrar las convenciones de colaboración: **completado**.
 2. Añadir pruebas en contenedor y controles de imágenes y secretos.
 3. Configurar y verificar la publicación en Docker Hub.
 4. Incorporar Kubernetes, aceptación previa y promoción con aprobación.
@@ -99,8 +100,17 @@ sin presentarlo como una ejecución completa aprobada.
 
 Se actualizó la dependencia de herramientas a `filelock 4.3.0`, con wheel y hash
 verificados contra los [metadatos de PyPI](https://pypi.org/project/filelock/4.3.0/).
-La aprobación completa debe acreditarse con la nueva ejecución de CI; no se
-infiere únicamente de haber modificado el lock.
+La [nueva ejecución 48327639121](https://github.com/SebaOre/Devops_Ev-2/actions/runs/48327639121)
+aprobó las cuatro etapas del pipeline en el commit `1f436ee53b6598742ca114367716c8a691365029`.
+La comprobación independiente en un contenedor Linux/Python 3.11 también aprobó
+la instalación con hashes, `pip check` y la auditoría del entorno.
+
+Los [reportes originales del CI aprobado](evidencias/EXAMEN/2026-12-09/ci-base-aprobado/)
+incluyen JUnit, cobertura, auditorías, Quality Gate y comprobaciones HTTP del
+despliegue. El resultado de Compose acredita frontend, salud, CRUD, comunicación
+entre servicios, persistencia al recrear usuarios y limpieza de sus contenedores,
+red y volumen temporales. Es evidencia de la base heredada del semestre; no
+acredita por sí sola los requisitos del examen que continúan pendientes arriba.
 
 La carpeta [evidencias/EXAMEN/2026-12-09](evidencias/EXAMEN/2026-12-09/) conserva
 el inventario de configuración de GitHub, los reportes JUnit y de cobertura

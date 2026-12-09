@@ -1,0 +1,12 @@
+{
+  "fecha_utc": "2026-12-09T14:48:17.841348+00:00",
+  "commit": "1f436ee53b6598742ca114367716c8a691365029",
+  "imagen": "python:3.11-slim-bookworm",
+  "digest_imagen": "sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1",
+  "plataforma": "linux/amd64",
+  "instalacion": "--only-binary :all: --require-hashes -r requirements-ci.lock -r requirements-test.txt -r requirements-security.txt",
+  "pip_check": "sin conflictos",
+  "pip_audit": "sin vulnerabilidades conocidas en la consulta",
+  "codigo_salida": 0,
+  "pruebas_unitarias_en_este_contenedor": false
+}

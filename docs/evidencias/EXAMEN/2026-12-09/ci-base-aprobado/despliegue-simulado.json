@@ -1,0 +1,81 @@
+{
+  "project": "ep2-deploy-f2eeaebfcb7b",
+  "revision": "1f436ee53b6598742ca114367716c8a691365029",
+  "status": "passed",
+  "started_at_utc": "2026-12-09T14:49:03.576304+00:00",
+  "simulation": true,
+  "intentional_failure": false,
+  "workflow_run_id": "48327639121",
+  "workflow_run_attempt": "1",
+  "stage": "completed",
+  "artifact": {
+    "schema_version": 1,
+    "revision": "1f436ee53b6598742ca114367716c8a691365029",
+    "tag": "1f436ee53b6598742ca114367716c8a691365029",
+    "source": "https://github.com/SebaOre/Devops_Ev-2",
+    "base_commit": "1f436ee53b6598742ca114367716c8a691365029",
+    "working_tree_dirty": false,
+    "build_mode": "github-actions",
+    "created_at_utc": "2026-12-09T14:47:51.044280+00:00",
+    "workflow_run": {
+      "id": "48327639121",
+      "attempt": "1",
+      "event": "push"
+    },
+    "images": {
+      "usuarios": {
+        "reference": "ep2-usuarios:1f436ee53b6598742ca114367716c8a691365029",
+        "image_id": "sha256:c112114fffe9f8106b92b5e6a0fec1416946e4459873da9c6913de8684eb62f7"
+      },
+      "estadisticas": {
+        "reference": "ep2-estadisticas:1f436ee53b6598742ca114367716c8a691365029",
+        "image_id": "sha256:98952fda5ebd3408ba045485138fb8c21b22dcaedddea9117d72e6e4e39658f6"
+      }
+    },
+    "archive": {
+      "file": "images.tar.gz",
+      "sha256": "42693781e98f3c329c53ae2ddf2fef8dc2886ef8a33f4970934b26e1f2adc07d",
+      "bytes": 81897666
+    }
+  },
+  "gateway_image": "nginx:1.30.6-alpine@sha256:0e52bd054126cdc040b1276c0af347aeb02a41b9cfe305d6094767ac30e97949",
+  "containers": {
+    "usuarios": {
+      "id": "68bf6976b130170ebfe7dbb4e2313f4851faf0343eb90e0f5f2c8d10e7a19ce8",
+      "runtime_image_id": "sha256:c112114fffe9f8106b92b5e6a0fec1416946e4459873da9c6913de8684eb62f7",
+      "image_reference": "ep2-usuarios:1f436ee53b6598742ca114367716c8a691365029",
+      "health": "healthy"
+    },
+    "estadisticas": {
+      "id": "834f501b044cdfaa45fc07346e7880e41cc7abf88b974b0acc3eb911f91e2a10",
+      "runtime_image_id": "sha256:98952fda5ebd3408ba045485138fb8c21b22dcaedddea9117d72e6e4e39658f6",
+      "image_reference": "ep2-estadisticas:1f436ee53b6598742ca114367716c8a691365029",
+      "health": "healthy"
+    },
+    "gateway": {
+      "id": "fbbc7e88a962ae7bbe441986f1d5f5f5088ffaba96d5839d88002f5040cd8f7c",
+      "runtime_image_id": "sha256:88f52f3d58a505b7e1ad96ca6969478517bcccb58418e75a54223271a64da7df",
+      "image_reference": "nginx:1.30.6-alpine@sha256:0e52bd054126cdc040b1276c0af347aeb02a41b9cfe305d6094767ac30e97949",
+      "health": "healthy"
+    }
+  },
+  "temporary_url": "http://127.0.0.1:32768",
+  "checks": [
+    "frontend, salud y resumen inicial",
+    "creacion, consulta y comunicacion HTTP entre microservicios",
+    "actualizacion reflejada en estadisticas",
+    "persistencia y recuperacion al recrear usuarios",
+    "eliminacion y resumen final"
+  ],
+  "recreated_users_container_id": "f6b5b19c7bd177102032e45b5709bcca37972d217a4a91a5bdef737a7e3def48",
+  "recreated_users_runtime_image_id": "sha256:c112114fffe9f8106b92b5e6a0fec1416946e4459873da9c6913de8684eb62f7",
+  "cleanup": {
+    "completed": true,
+    "remaining": {
+      "container": [],
+      "volume": [],
+      "network": []
+    }
+  },
+  "finished_at_utc": "2026-12-09T14:49:37.215597+00:00"
+}

@@ -10,13 +10,14 @@ from devops.verificar_artefactos import validate_image, validate_manifest, verif
 def manifest():
     revision = "a" * 40
     return {
-        "schema_version": 1, "revision": revision, "tag": revision,
+        "schema_version": 2, "revision": revision, "tag": revision,
         "source": "https://github.com/SebaOre/Devops_Ev-2",
         "working_tree_dirty": False,
         "archive": {"file": "images.tar.gz", "sha256": hashlib.sha256(b"image-data").hexdigest()},
         "images": {
             "usuarios": {"reference": f"ep2-usuarios:{revision}", "image_id": "sha256:" + "b" * 64},
             "estadisticas": {"reference": f"ep2-estadisticas:{revision}", "image_id": "sha256:" + "c" * 64},
+            "gateway": {"reference": f"ep2-gateway:{revision}", "image_id": "sha256:" + "d" * 64},
         },
     }
 

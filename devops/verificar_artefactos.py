@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def validate_manifest(manifest, expected_revision=None):
-    if manifest.get("schema_version") != 1:
+    if manifest.get("schema_version") != 2:
         raise ValueError("Version de manifiesto no soportada")
     if expected_revision and manifest.get("revision") != expected_revision:
         raise ValueError("El manifiesto corresponde a otro commit")
@@ -28,8 +28,8 @@ def validate_manifest(manifest, expected_revision=None):
         raise ValueError("Nombre de archivo inesperado")
     if not re.fullmatch(r"[0-9a-f]{64}", manifest["archive"].get("sha256", "")):
         raise ValueError("Checksum invalido")
-    if set(manifest.get("images", {})) != {"usuarios", "estadisticas"}:
-        raise ValueError("El paquete debe contener los dos microservicios")
+    if set(manifest.get("images", {})) != {"usuarios", "estadisticas", "gateway"}:
+        raise ValueError("El paquete debe contener los dos microservicios y el proxy")
     for service, image in manifest["images"].items():
         if image.get("reference") != f"ep2-{service}:{manifest.get('tag')}":
             raise ValueError("La referencia de imagen no coincide con el servicio")
@@ -72,7 +72,7 @@ def main():
             check=True, capture_output=True, text=True, timeout=30,
         )
         validate_image(json.loads(result.stdout)[0], image, manifest)
-    print("OK: checksum, commit, etiquetas OCI e identificadores de ambas imagenes", flush=True)
+    print("OK: checksum, commit, etiquetas OCI e identificadores de aplicaciones y proxy", flush=True)
 
 
 if __name__ == "__main__":

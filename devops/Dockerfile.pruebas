@@ -1,0 +1,32 @@
+FROM python:3.11-slim-trixie@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    COVERAGE_FILE=/reports/.coverage
+
+WORKDIR /workspace
+COPY requirements-ci.lock requirements-test.txt requirements-security.txt ./
+COPY services/usuarios/requirements.txt services/usuarios/requirements.lock services/usuarios/
+COPY services/estadisticas/requirements.txt services/estadisticas/requirements.lock services/estadisticas/
+RUN python -m pip install --only-binary :all: --require-hashes \
+    -r requirements-ci.lock -r requirements-test.txt -r requirements-security.txt \
+    && python -m pip check \
+    && mkdir /reports && ln -s /reports /workspace/reports \
+    && groupadd --gid 10001 pruebas \
+    && useradd --uid 10001 --gid pruebas --no-create-home pruebas
+
+COPY .coveragerc pytest.ini ./
+COPY services services
+COPY frontend frontend
+COPY tests tests
+COPY devops devops
+COPY k8s/scripts k8s/scripts
+
+USER 10001:10001
+CMD ["python", "-m", "pytest", "-o", "cache_dir=/tmp/pytest-cache"]

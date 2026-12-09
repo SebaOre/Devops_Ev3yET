@@ -1,0 +1,7 @@
+{
+  "revision": "working-tree",
+  "mode": "local-verification",
+  "attribution": "Arbol de trabajo, sin atribucion a un commit o ejecucion de Actions",
+  "runtime": "Docker Linux, Python 3.11.18; anfitrion Windows",
+  "image_source": "devops/Dockerfile.pruebas"
+}

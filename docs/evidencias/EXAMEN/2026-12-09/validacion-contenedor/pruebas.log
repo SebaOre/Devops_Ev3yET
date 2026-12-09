@@ -1,0 +1,52 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0
+cachedir: /tmp/pytest-cache
+rootdir: /workspace
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0, platformdirs-4.14.0, anyio-4.15.1
+collected 96 items
+
+tests/test_artifacts.py ........                                         [  8%]
+tests/test_ep3_evidence.py ..........                                    [ 18%]
+tests/test_metricas_examen.py ....................                       [ 39%]
+tests/test_seguridad_examen.py .........                                 [ 48%]
+tests/test_stats.py ............................                         [ 78%]
+tests/test_users.py .....................                                [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+services/usuarios/app/database.py:13
+  /workspace/services/usuarios/app/database.py:13: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+-------------- generated xml file: /workspace/reports/pytest.xml ---------------
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.11.18-final-0 _______________
+
+Name                                        Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------------------
+services/estadisticas/app/__init__.py           0      0      0      0   100%
+services/estadisticas/app/main.py              20      0      0      0   100%
+services/estadisticas/app/services.py          37      0     10      0   100%
+services/usuarios/app/__init__.py               0      0      0      0   100%
+services/usuarios/app/config.py                 5      0      0      0   100%
+services/usuarios/app/crud/__init__.py          0      0      0      0   100%
+services/usuarios/app/crud/user.py             38      0     12      0   100%
+services/usuarios/app/database.py              18      0      2      1    95%   8->11
+services/usuarios/app/main.py                  27      0      0      0   100%
+services/usuarios/app/models/__init__.py        0      0      0      0   100%
+services/usuarios/app/models/user.py           10      0      0      0   100%
+services/usuarios/app/routers/__init__.py       0      0      0      0   100%
+services/usuarios/app/routers/users.py         35      0     10      0   100%
+services/usuarios/app/schemas/__init__.py       0      0      0      0   100%
+services/usuarios/app/schemas/user.py          21      0      2      0   100%
+---------------------------------------------------------------------------------------
+TOTAL                                         211      0     36      1    99%
+Coverage XML written to file reports/coverage.xml
+Required test coverage of 90% reached. Total coverage: 99.60%
+======================= 96 passed, 2 warnings in 14.34s ========================

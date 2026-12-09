@@ -46,7 +46,7 @@ def main():
         raise RuntimeError("Se necesitan al menos 2 GB libres para empaquetar las imagenes")
 
     manifest = {
-        "schema_version": 1, "revision": revision, "tag": tag, "source": source,
+        "schema_version": 2, "revision": revision, "tag": tag, "source": source,
         "base_commit": base_commit, "working_tree_dirty": dirty,
         "build_mode": "local-verification" if args.local else "github-actions",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -59,6 +59,7 @@ def main():
     for service, dockerfile in (
         ("usuarios", "services/usuarios/Dockerfile"),
         ("estadisticas", "services/estadisticas/Dockerfile"),
+        ("gateway", "devops/Dockerfile.gateway"),
     ):
         reference = f"ep2-{service}:{tag}"
         print(f"Construyendo {reference}...", flush=True)

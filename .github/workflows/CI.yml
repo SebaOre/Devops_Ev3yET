@@ -1,150 +1,140 @@
-name: CI-CD - Pruebas, seguridad y despliegue simulado
+name: Examen - Calidad, seguridad y entrega
 
 on:
   push:
-    branches:
-      - develop
-      - main
-      - "feature/**"
-      - "codex/**"
-      - "refactor/**"
-      - "ep3/**"
-      - examen-transversal
-      - "hotfix/**"
-
+    branches: [develop, main, examen-transversal, "feature/**", "hotfix/**", "ep3/**", "refactor/**", "codex/**"]
   pull_request:
-    branches:
-      - main
-      - develop
-      - examen-transversal
-
+    branches: [main, develop, examen-transversal]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: examen-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   validate:
-    name: Validar y probar microservicios
+    name: Pruebas en contenedor y dependencias
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-
+    timeout-minutes: 20
+    outputs:
+      delivery_required: ${{ steps.changes.outputs.delivery_required }}
     steps:
-      - name: Descargar repositorio
-        uses: actions/checkout@v6
-
-      - name: Configurar Python
-        uses: actions/setup-python@v6
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-
-      - name: Instalar dependencias
+      - name: Determinar el alcance de la entrega
+        id: changes
+        run: python devops/cambios_entrega.py
+      - name: Construir el entorno reproducible de pruebas
+        run: docker build -f devops/Dockerfile.pruebas -t examen-pruebas:$GITHUB_SHA .
+      - name: Ejecutar pruebas unitarias y de integracion en el contenedor
         run: |
-          python -m pip install --only-binary :all: --require-hashes -r requirements-ci.lock -r requirements-test.txt -r requirements-security.txt
-          python -m pip check
-
-      - name: Validar sintaxis Python
+          mkdir -p reports
+          docker run --rm --user "$(id -u):$(id -g)" --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,nodev \
+            -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/reports:/reports" examen-pruebas:$GITHUB_SHA
+      - name: Auditar los servicios y el entorno de herramientas
         run: |
-          python -m compileall services/usuarios/app services/estadisticas/app
-
-      - name: Ejecutar pruebas y verificar cobertura minima del 90 por ciento
-        run: python -m pytest
-
-      - name: Auditar dependencias y bloquear si hay vulnerabilidades
-        run: python devops/auditar_dependencias.py
-
-      - name: Verificar estructura
-        run: |
-          test -f services/usuarios/app/main.py
-          test -f services/usuarios/requirements.txt
-          test -f frontend/index.html
-          test -f services/estadisticas/app/main.py
-          test -f services/estadisticas/requirements.txt
-
-      - name: Guardar reportes de pruebas y dependencias
+          docker run --rm --user "$(id -u):$(id -g)" --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,nodev \
+            -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/reports:/reports" \
+            examen-pruebas:$GITHUB_SHA python devops/auditar_dependencias.py
+      - uses: actions/upload-artifact@v7
         if: always()
-        uses: actions/upload-artifact@v7
         with:
-          name: pruebas-y-dependencias
+          name: reportes-pruebas
           path: reports/
-          retention-days: 7
-          overwrite: true
+          retention-days: 14
 
-      - name: Informar fallo de calidad o dependencias
-        if: failure()
-        run: echo "::error::Las pruebas, la cobertura o la auditoria fallaron. Se bloquean las etapas posteriores."
+  secrets:
+    name: Secretos y autoprueba del detector
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Instalar Gitleaks con SHA-256 verificado
+        run: python devops/instalar_herramientas.py gitleaks --bin-dir "$RUNNER_TEMP/bin"
+      - name: Escanear el historial y comprobar el rechazo de un canario
+        run: python devops/control_secretos.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: reportes-secretos
+          path: reports/
+          retention-days: 14
 
   sonar:
     name: SonarQube - Quality Gate
-    needs: validate
+    needs: [validate, secrets]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - name: Descargar repositorio
-        uses: actions/checkout@v6
-
-      - name: Configurar Python
-        uses: actions/setup-python@v6
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-
-      - name: Recuperar cobertura de la etapa de pruebas
-        uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@v8
         with:
-          name: pruebas-y-dependencias
+          name: reportes-pruebas
           path: reports/
-
-      - name: Preparar requisito de Elasticsearch en el runner temporal
+      - name: Preparar Elasticsearch en el runner temporal
         run: sudo sysctl -w vm.max_map_count=524288
-
-      - name: Analizar codigo y exigir aprobacion del Quality Gate
+      - name: Analizar el codigo y exigir cobertura y seguridad
         run: python devops/sonarqube_local.py --ci
-
-      - name: Guardar resultados de SonarQube
+      - uses: actions/upload-artifact@v7
         if: always()
-        uses: actions/upload-artifact@v7
         with:
-          name: sonarqube
+          name: reportes-sonarqube
           path: reports/sonarqube-*.json
-          retention-days: 7
-          overwrite: true
-
-      - name: Informar bloqueo de seguridad
-        if: failure()
-        run: echo "::error::SonarQube no aprobo el Quality Gate o no pudo completar el analisis. Se bloquea la entrega."
+          retention-days: 14
 
   build:
-    name: Construir y empaquetar imagenes
-    needs: [validate, sonar]
+    name: Construir y escanear imagenes
+    needs: [validate, secrets, sonar]
+    if: needs.validate.outputs.delivery_required == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     outputs:
       revision: ${{ github.sha }}
       artifact_name: imagenes-${{ github.sha }}
     steps:
-      - name: Descargar el commit aprobado
-        uses: actions/checkout@v6
-
-      - name: Configurar Python
-        uses: actions/setup-python@v6
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-
-      - name: Validar la configuracion de orquestacion
-        run: docker compose config --quiet
-
-      - name: Construir ambas imagenes y guardar su manifiesto
-        run: python devops/construir_imagenes.py
-
-      - name: Verificar el paquete que recibira el despliegue
-        run: python devops/verificar_artefactos.py --load
-
-      - name: Guardar imagenes y trazabilidad del commit
-        uses: actions/upload-artifact@v7
+      - name: Validar Compose y construir las dos imagenes
+        run: |
+          docker compose config --quiet
+          python devops/construir_imagenes.py
+          python devops/verificar_artefactos.py --load
+      - name: Instalar Trivy con SHA-256 verificado
+        run: python devops/instalar_herramientas.py trivy --bin-dir "$RUNNER_TEMP/bin"
+      - name: Escanear aplicaciones y proxy, generar SBOM y aplicar la politica
+        run: python devops/control_seguridad.py --revision "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: reportes-imagenes-seguridad
+          path: reports/
+          retention-days: 14
+      - uses: actions/upload-artifact@v7
         with:
           name: imagenes-${{ github.sha }}
           path: |
@@ -152,47 +142,175 @@ jobs:
             artifacts/images-manifest.json
           if-no-files-found: error
           compression-level: 0
-          retention-days: 7
-          overwrite: true
+          retention-days: 14
 
-      - name: Informar fallo de construccion
-        if: failure()
-        run: echo "::error::No se pudo construir o verificar el paquete de imagenes. Se bloquea el despliegue."
-
-  deploy:
-    name: Desplegar y verificar entorno simulado
-    needs: [validate, sonar, build]
+  acceptance:
+    name: Aceptacion previa a la promocion
+    needs: [build]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - name: Descargar el mismo commit de las imagenes
-        uses: actions/checkout@v6
-
-      - name: Configurar Python
-        uses: actions/setup-python@v6
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-
-      - name: Recuperar las imagenes aprobadas de esta ejecucion
-        uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@v8
         with:
           name: ${{ needs.build.outputs.artifact_name }}
           path: artifacts/
-
-      - name: Desplegar las imagenes y probar el entorno temporal
-        env:
-          EXPECTED_REVISION: ${{ needs.build.outputs.revision }}
-        run: python devops/desplegar_simulado.py --revision "$EXPECTED_REVISION"
-
-      - name: Guardar evidencia y diagnostico del despliegue
+      - name: Verificar frontend, CRUD, comunicacion, persistencia y limpieza
+        run: python devops/desplegar_simulado.py --revision "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v7
         if: always()
-        uses: actions/upload-artifact@v7
         with:
-          name: despliegue-${{ github.sha }}
+          name: reportes-aceptacion-${{ github.sha }}
           path: reports/despliegue-*
-          retention-days: 7
-          overwrite: true
+          retention-days: 14
 
-      - name: Informar fallo de despliegue
-        if: failure()
-        run: echo "::error::El despliegue simulado no pudo verificarse. Consulta sus reportes y logs; la entrega no fue aprobada."
+  publish:
+    name: Publicar imagenes en Docker Hub
+    needs: [build, acceptance]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/examen-transversal' && vars.DOCKERHUB_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.artifact_name }}
+          path: artifacts/
+      - name: Publicar exactamente las imagenes aprobadas
+        env:
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: python devops/publicar_imagenes.py --revision "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: reportes-publicacion-${{ github.sha }}
+          path: reports/publicacion.json
+          retention-days: 14
+
+  kubernetes:
+    name: Kubernetes, escalado y observabilidad
+    needs: [build, acceptance, publish]
+    if: >-
+      always() && !cancelled() && needs.build.result == 'success' && needs.acceptance.result == 'success' &&
+      (needs.publish.result == 'success' || (needs.publish.result == 'skipped' &&
+      (vars.DOCKERHUB_ENABLED != 'true' || github.event_name == 'pull_request' || github.ref != 'refs/heads/examen-transversal')))
+    environment: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/examen-transversal' && vars.EXAM_PROMOTION_ENABLED == 'true' && 'examen-produccion-simulada' || 'examen-pruebas' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Instalar el parser YAML fijado por hash
+        run: |
+          python -m pip install --only-binary :all: --require-hashes -r devops/requirements-orquestacion.lock
+      - name: Instalar kind, kubectl e Istio con SHA-256 verificado
+        run: python devops/instalar_herramientas.py kind kubectl istioctl --bin-dir "$RUNNER_TEMP/bin"
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.artifact_name }}
+          path: artifacts/
+      - uses: actions/download-artifact@v8
+        if: needs.publish.result == 'success'
+        with:
+          name: reportes-publicacion-${{ github.sha }}
+          path: reports/
+      - name: Desplegar, comprobar mTLS, HPA, fallo HTTP y recuperacion
+        run: python -m devops.desplegar_kubernetes --revision "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: reportes-kubernetes-${{ github.sha }}
+          path: reports/
+          retention-days: 14
+
+  metrics:
+    name: Metricas del pipeline
+    needs: [validate, secrets, sonar, build, acceptance, publish, kubernetes]
+    if: always() && !cancelled()
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: reportes-*
+          merge-multiple: true
+          path: reports/
+      - name: Generar dashboard con tiempos, cobertura, errores y HTTP observado
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python devops/metricas_pipeline.py
+      - name: Publicar en CloudWatch las metricas y eventos del examen
+        if: vars.CLOUDWATCH_ENABLED == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/examen-transversal' && needs.validate.outputs.delivery_required == 'true'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.EXAM_AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.EXAM_AWS_SECRET_ACCESS_KEY }}
+          AWS_SESSION_TOKEN: ${{ secrets.EXAM_AWS_SESSION_TOKEN }}
+          AWS_REGION: us-east-1
+          AWS_ACCOUNT_ID: ${{ vars.EXAM_AWS_ACCOUNT_ID }}
+          AWS_EC2_METADATA_DISABLED: "true"
+        run: python devops/publicar_cloudwatch.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: metricas-${{ github.sha }}
+          path: |
+            reports/dashboard.html
+            reports/metricas-pipeline.json
+            reports/cloudwatch.json
+          retention-days: 14
+
+  gate:
+    name: Comprobar entrega
+    needs: [validate, secrets, sonar, build, acceptance, publish, kubernetes, metrics]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: reportes-*
+          merge-multiple: true
+          path: reports/
+      - uses: actions/download-artifact@v8
+        with:
+          name: metricas-${{ github.sha }}
+          path: reports/
+      - name: Exigir las comprobaciones obligatorias y respetar los bloqueos
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+          DELIVERY_REQUIRED: ${{ needs.validate.outputs.delivery_required }}
+          REQUIRE_PUBLICATION: ${{ vars.DOCKERHUB_ENABLED == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/examen-transversal' }}
+        run: python3 devops/auditoria_entrega.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: auditoria-${{ github.sha }}
+          path: reports/auditoria-entrega.json
+          retention-days: 14

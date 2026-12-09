@@ -13,10 +13,14 @@ on:
       - "hotfix/**"
     paths:
       - "k8s/**"
+      - "devops/herramientas.json"
+      - "devops/instalar_herramientas.py"
       - ".github/workflows/EP3-validar-manifiestos.yml"
   pull_request:
     paths:
       - "k8s/**"
+      - "devops/herramientas.json"
+      - "devops/instalar_herramientas.py"
       - ".github/workflows/EP3-validar-manifiestos.yml"
   workflow_dispatch:
 
@@ -43,28 +47,27 @@ jobs:
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
       - name: Instalar kubeconform
-        run: |
-          curl -fsSL -o /tmp/kubeconform.tar.gz \
-            https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz
-          tar -xzf /tmp/kubeconform.tar.gz -C /tmp kubeconform
-          sudo install -m 0755 /tmp/kubeconform /usr/local/bin/kubeconform
-          kubeconform -v
+        run: python3 devops/instalar_herramientas.py kubeconform --bin-dir "$RUNNER_TEMP/bin"
 
       - name: Renderizar manifiestos
         run: |
           python3 k8s/scripts/render.py k8s/apps tmp/render/apps
           python3 k8s/scripts/render.py k8s/observability/cloudwatch tmp/render/cloudwatch
+          cp -R k8s/examen tmp/render/examen
 
       - name: Construir overlays de kustomize
         run: |
           kubectl kustomize tmp/render/apps/overlays/ebs > tmp/render/ebs.yaml
           kubectl kustomize tmp/render/apps/overlays/efimero > tmp/render/efimero.yaml
+          kubectl kustomize tmp/render/examen > tmp/render/examen.yaml
 
       - name: Verificar que no queden variables sin resolver
         run: |
-          if grep -R '\${' tmp/render/ebs.yaml tmp/render/efimero.yaml; then
+          if grep -R '\${' tmp/render/ebs.yaml tmp/render/efimero.yaml tmp/render/examen.yaml; then
             echo "::error::Quedaron variables sin resolver en los manifiestos."
             exit 1
           fi
@@ -72,7 +75,7 @@ jobs:
       - name: Validar esquemas de Kubernetes
         run: |
           kubeconform -strict -summary -ignore-missing-schemas -kubernetes-version 1.36.0 \
-            tmp/render/ebs.yaml tmp/render/efimero.yaml \
+            tmp/render/ebs.yaml tmp/render/efimero.yaml tmp/render/examen.yaml \
             k8s/istio k8s/observability/loadgenerator.yaml
 
       - name: Validar el dashboard de CloudWatch

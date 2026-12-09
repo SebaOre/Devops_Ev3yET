@@ -139,7 +139,7 @@ def main():
 
     try:
         manifest = json.loads((ROOT / "artifacts/images-manifest.json").read_text(encoding="utf-8"))
-        repository = os.getenv("GITHUB_REPOSITORY", "SebaOre/Devops_Ev-1")
+        repository = os.getenv("GITHUB_REPOSITORY", "SebaOre/Devops_Ev-2")
         ensure(manifest.get("source") == f"https://github.com/{repository}", "Repositorio del paquete incorrecto")
         if os.getenv("GITHUB_ACTIONS") == "true":
             ensure(args.revision == os.getenv("GITHUB_SHA"), "La revision no coincide con GitHub Actions")
@@ -156,15 +156,14 @@ def main():
         print(verified.stdout, end="", flush=True)
         report["artifact"] = manifest
         env.update(APP_PORT="0", USUARIOS_IMAGE=manifest["images"]["usuarios"]["reference"],
-                   ESTADISTICAS_IMAGE=manifest["images"]["estadisticas"]["reference"])
+                   ESTADISTICAS_IMAGE=manifest["images"]["estadisticas"]["reference"],
+                   GATEWAY_IMAGE=manifest["images"]["gateway"]["reference"])
         config = json.loads(compose("config", "--format", "json").stdout)
         for service, image in manifest["images"].items():
             ensure(config["services"][service]["image"] == image["reference"], "Compose cambio la imagen aprobada")
         gateway_image = config["services"]["gateway"]["image"]
-        ensure(re.fullmatch(r"nginx:[a-zA-Z0-9._-]+@sha256:[0-9a-f]{64}", gateway_image),
-               "La imagen del proxy debe estar fijada por digest")
-        print("Preparando el proxy fijado por digest...", flush=True)
-        run("docker", "pull", gateway_image)
+        ensure(gateway_image == manifest["images"]["gateway"]["reference"],
+               "El proxy debe proceder del mismo paquete aprobado")
         report["gateway_image"] = gateway_image
         report["stage"] = "startup"
         started = True

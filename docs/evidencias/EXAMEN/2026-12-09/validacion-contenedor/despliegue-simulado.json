@@ -1,0 +1,85 @@
+{
+  "project": "ep2-deploy-32e087e2360c",
+  "revision": "working-tree",
+  "status": "passed",
+  "started_at_utc": "2026-12-09T16:09:49.983805+00:00",
+  "simulation": true,
+  "intentional_failure": false,
+  "workflow_run_id": null,
+  "workflow_run_attempt": null,
+  "stage": "completed",
+  "artifact": {
+    "schema_version": 2,
+    "revision": "working-tree",
+    "tag": "local-6bf6f98cca83",
+    "source": "https://github.com/SebaOre/Devops_Ev-2",
+    "base_commit": "001f204b4a87e3701b7b8cea90ba552c2753ee28",
+    "working_tree_dirty": true,
+    "build_mode": "local-verification",
+    "created_at_utc": "2026-12-09T16:08:01.427685+00:00",
+    "workflow_run": {
+      "id": null,
+      "attempt": null,
+      "event": null
+    },
+    "images": {
+      "usuarios": {
+        "reference": "ep2-usuarios:local-6bf6f98cca83",
+        "image_id": "sha256:def7864b751c07ea6f4dff371205304947c1b9d82e957a0167347395324af94c"
+      },
+      "estadisticas": {
+        "reference": "ep2-estadisticas:local-6bf6f98cca83",
+        "image_id": "sha256:9627bb4353d50108bc2456b3295468c4d15c96c2522e013c63fce30791dda7d3"
+      },
+      "gateway": {
+        "reference": "ep2-gateway:local-6bf6f98cca83",
+        "image_id": "sha256:f736cd0178536d38d9d25a3f45fd669b14fc2d740ea9ff2efb70a570d632ac68"
+      }
+    },
+    "archive": {
+      "file": "images.tar.gz",
+      "sha256": "5a3d336d13cc69e449de1d821cc743dc7ea16d56c49c948e5ff96232a4f9decf",
+      "bytes": 91634473
+    }
+  },
+  "gateway_image": "ep2-gateway:local-6bf6f98cca83",
+  "containers": {
+    "usuarios": {
+      "id": "b500f5cd8bd0e36e77cf5ae8d5d9fe352b7f689a970a27c485c9f785bbbd1fe5",
+      "runtime_image_id": "sha256:def7864b751c07ea6f4dff371205304947c1b9d82e957a0167347395324af94c",
+      "image_reference": "ep2-usuarios:local-6bf6f98cca83",
+      "health": "healthy"
+    },
+    "estadisticas": {
+      "id": "ede28449cdccc283e67c17c6c584b30edbe9d23eb06863ea4e781282891c904b",
+      "runtime_image_id": "sha256:9627bb4353d50108bc2456b3295468c4d15c96c2522e013c63fce30791dda7d3",
+      "image_reference": "ep2-estadisticas:local-6bf6f98cca83",
+      "health": "healthy"
+    },
+    "gateway": {
+      "id": "b3403690ca9065eefdf4000dbc7351382c27a12354abf94c28c1c3dd64302fcf",
+      "runtime_image_id": "sha256:f736cd0178536d38d9d25a3f45fd669b14fc2d740ea9ff2efb70a570d632ac68",
+      "image_reference": "ep2-gateway:local-6bf6f98cca83",
+      "health": "healthy"
+    }
+  },
+  "temporary_url": "http://127.0.0.1:32768",
+  "checks": [
+    "frontend, salud y resumen inicial",
+    "creacion, consulta y comunicacion HTTP entre microservicios",
+    "actualizacion reflejada en estadisticas",
+    "persistencia y recuperacion al recrear usuarios",
+    "eliminacion y resumen final"
+  ],
+  "recreated_users_container_id": "0cecbab0e93e6579248774d5c46c8d09f442e6dc7d07293604ec69def837aadd",
+  "recreated_users_runtime_image_id": "sha256:def7864b751c07ea6f4dff371205304947c1b9d82e957a0167347395324af94c",
+  "cleanup": {
+    "completed": true,
+    "remaining": {
+      "container": [],
+      "volume": [],
+      "network": []
+    }
+  },
+  "finished_at_utc": "2026-12-09T16:11:34.975672+00:00"
+}

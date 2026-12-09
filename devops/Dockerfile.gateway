@@ -1,0 +1,9 @@
+FROM nginx:1.30.8-alpine-slim@sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f9ff40bd28ee898fbd7ee7f900
+
+RUN apk upgrade --no-cache
+
+USER 101:101
+ARG VCS_REF=local
+ARG SOURCE_URL=https://github.com/SebaOre/Devops_Ev-2
+LABEL org.opencontainers.image.revision=$VCS_REF \
+    org.opencontainers.image.source=$SOURCE_URL

@@ -1,0 +1,62 @@
+{
+  "platform": "linux/amd64",
+  "tools": {
+    "kind": {
+      "version": "v0.33.0",
+      "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64",
+      "sha256": "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d",
+      "archive": "binary",
+      "member": "kind"
+    },
+    "trivy": {
+      "version": "v0.77.0",
+      "url": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz",
+      "sha256": "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6",
+      "archive": "tar.gz",
+      "member": "trivy"
+    },
+    "gitleaks": {
+      "version": "v8.30.1",
+      "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz",
+      "sha256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb",
+      "archive": "tar.gz",
+      "member": "gitleaks"
+    },
+    "istioctl": {
+      "version": "1.32.1",
+      "url": "https://github.com/istio/istio/releases/download/1.32.1/istioctl-1.32.1-linux-amd64.tar.gz",
+      "sha256": "a658dc3b11cfcf765f4c7511a4be6783330825d19c16c2d518cdba6d7d9575ad",
+      "archive": "tar.gz",
+      "member": "istioctl"
+    },
+    "kubectl": {
+      "version": "v1.36.4",
+      "url": "https://dl.k8s.io/release/v1.36.4/bin/linux/amd64/kubectl",
+      "sha256": "8b8f088da2dab964f853b38464033b1be15ede2839eca751482357c45abdd05a",
+      "archive": "binary",
+      "member": "kubectl"
+    },
+    "kubeconform": {
+      "version": "v0.8.0",
+      "url": "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz",
+      "sha256": "9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883",
+      "archive": "tar.gz",
+      "member": "kubeconform"
+    }
+  },
+  "manifests": {
+    "prometheus": {
+      "url": "https://raw.githubusercontent.com/istio/istio/1.32.1/samples/addons/prometheus.yaml",
+      "sha256": "429abcb6cb74b6045d8787c66add166aa6ca77889835107bdea8dfb46dd1eca8"
+    },
+    "kiali": {
+      "url": "https://raw.githubusercontent.com/istio/istio/1.32.1/samples/addons/kiali.yaml",
+      "sha256": "01aaf4a49a2143ef12391beaba495d6c096e42443fa24b6e17bfe66177992098"
+    },
+    "metrics-server": {
+      "url": "https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.9.1/components.yaml",
+      "sha256": "3c7f57cdbee0f57fb0259a150e8f6d6cb4f29d72d1aa5dce8803151dd6d4c2a1"
+    }
+  },
+  "kind_node_image": "kindest/node:v1.36.4@sha256:099e049362a1526b2db71494e1947aae99bd16290d7c895f2b7ea312e3cbfaed"
+}

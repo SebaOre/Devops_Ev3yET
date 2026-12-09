@@ -1,9 +1,0 @@
-{
-  "project": "filelock",
-  "version": "4.3.0",
-  "requires_python": ">=3.11",
-  "requires_dist": null,
-  "source": "https://pypi.org/pypi/filelock/4.3.0/json",
-  "wheel": "filelock-4.3.0-py3-none-any.whl",
-  "sha256": "f933f39f7e01249a4a49b9abab30edc6d4b874624c3de5dd0b0d137aa8adb979"
-}

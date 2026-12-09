@@ -1,4 +1,8 @@
-FROM python:3.11-slim-bookworm
+FROM python:3.11-slim-trixie@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -11,6 +15,8 @@ WORKDIR /app/services/estadisticas
 COPY services/estadisticas/requirements.txt services/estadisticas/requirements.lock ./
 RUN python -m pip install --only-binary :all: --require-hashes \
         -r requirements.lock -r requirements.txt \
+    && python -m pip uninstall -y pip setuptools \
+    && rm -rf /usr/local/lib/python3.11/ensurepip \
     && groupadd --gid 10001 app \
     && useradd --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
 

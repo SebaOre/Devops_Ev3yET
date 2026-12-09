@@ -1,0 +1,17 @@
+{
+  "fecha_utc": "2026-12-09T14:39:15.935252+00:00",
+  "rama": "examen-transversal",
+  "revision_probada": "working-tree",
+  "commit_base": "615963d2cb976d909c3a0738b5e8736f8d125571",
+  "comando_pruebas": ".venv/Scripts/python.exe -m pytest",
+  "plataforma": "Windows",
+  "python": "3.13.7",
+  "pruebas": {
+    "tests": 67,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "cobertura_combinada_porcentaje": 99.6,
+  "alcance": "Pruebas de la base existente; no acredita publicacion en Docker Hub ni despliegue Kubernetes del examen."
+}

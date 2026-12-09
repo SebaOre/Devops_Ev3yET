@@ -1,5 +1,11 @@
 # Evaluación Parcial N.º 3 — Observabilidad de microservicios
 
+> **Examen transversal en preparación:** el trabajo nuevo está aislado en
+> `examen-transversal`. El [diagnóstico y la lista de pendientes](docs/EXAMEN_TRANSVERSAL.md)
+> distinguen la base reutilizable del semestre de los requisitos del examen.
+> Las [convenciones de colaboración](CONTRIBUTING.md) describen el flujo de esta rama.
+> El informe de la EP3 que sigue se conserva como antecedente histórico.
+
 **Asignatura:** DOY0101 · Ingeniería DevOps · Duoc UC
 
 **Integrantes:** [Sebastián Orellana](https://github.com/SebaOre) y [Moisés Salinas](https://github.com/MoixesMasc)

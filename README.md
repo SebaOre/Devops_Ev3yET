@@ -36,7 +36,7 @@ flowchart TD
     B --> V[Trivy y SBOM: aplicaciones y proxy]
     V --> A[Aceptación en Compose y persistencia]
     A --> H[Publicación Docker Hub por digest]
-    H --> R[Revisión del entorno de promoción]
+    H --> R[Entorno de Kubernetes]
     R --> K[Kubernetes temporal: Istio y aplicaciones]
     K --> E[HPA, mTLS, fallo controlado y recuperación]
     E --> L[Limpieza verificada]
@@ -110,26 +110,63 @@ misma ejecución. La disponibilidad se limita a las comprobaciones HTTP finales;
 no representa un SLA ni monitoreo continuo. Una métrica ausente se muestra
 como «Sin dato».
 
-## Validación y evidencias
+## Resultados de la ejecución
 
-La [validación local dentro de Docker](docs/evidencias/EXAMEN/2026-12-09/validacion-contenedor)
-aprobó **96 pruebas** con **99,60 %** de cobertura combinada de líneas y ramas
-de los servicios en Linux/Python 3.11.18. Las tres auditorías de dependencias
-aprobaron. Las imágenes de aplicaciones y proxy aprobaron la política de Trivy;
-los hallazgos no bloqueantes permanecen visibles en el reporte. La aceptación
-con Compose verificó CRUD, comunicación y persistencia, y confirmó la limpieza.
-Estos registros identifican el árbol de trabajo como `working-tree`, sin
-atribuirlo a una ejecución de Actions.
-El último [pipeline base aprobado](https://github.com/SebaOre/Devops_Ev-2/actions/runs/48327639121)
-corresponde al commit `1f436ee53b6598742ca114367716c8a691365029` y acredita
-la base anterior con Compose; sus [reportes](docs/evidencias/EXAMEN/2026-12-09/ci-base-aprobado)
-no acreditan las nuevas etapas de Kubernetes o Docker Hub.
+El [pipeline 48348603527](https://github.com/SebaOre/Devops_Ev-2/actions/runs/48348603527) finalizó **aprobado** el 9 de diciembre
+de 2026. Construyó y verificó el commit `aeeaf9538503fc001dcbd438389590a0dd401ae7` de
+`examen-transversal`. La documentación conserva los reportes de ese commit;
+una actualización documental posterior no sustituye la ejecución técnica.
 
-La implementación ampliada se valida con una ejecución nueva. Los resultados
-integrales, la publicación y la promoción solo se acreditan mediante los
-reportes de esa ejecución y su commit. Los artefactos de Actions contienen
-JUnit, cobertura, auditorías, análisis de imágenes, SBOM, aceptación, Kubernetes,
-publicación, métricas y auditoría de entrega cuando cada etapa se ejecuta.
+| Comprobación | Resultado observado |
+| --- | --- |
+| Pruebas en contenedor | 96 aprobadas; cobertura combinada de servicios 99.60 %. |
+| Dependencias | Tres auditorías aprobadas, sin vulnerabilidades conocidas en los locks y el entorno de herramientas analizados. |
+| Secretos | Historial sin hallazgos; canario sintético rechazado por el detector. |
+| SonarQube | Quality Gate aprobado, seguridad A y cobertura superior al mínimo de 90 %. |
+| Imágenes | Aplicaciones y proxy aprobaron la política de Trivy; los hallazgos no bloqueantes y sus SBOM permanecen en los reportes. |
+| Construcción y escaneo | Etapa completada en 116 segundos, según Jobs API. |
+| Aceptación | CRUD, frontend, comunicación y persistencia al recrear usuarios aprobados en Compose y Kubernetes. |
+| Docker Hub | Dos imágenes publicadas; sus digests coinciden con la API pública del registro. |
+| Kubernetes | Tres nodos; aplicaciones con proxies Istio preparados; métricas mTLS positivas en Prometheus. |
+| Escalado | HPA observado en 2 → 3 → 2 réplicas de estadísticas. Quince solicitudes HTTP 200 durante el escalado. |
+| Recuperación | Cinco HTTP 500 provocados por la regla controlada; posteriormente diez HTTP 200. |
+| Limpieza | Sin contenedores ni volúmenes del clúster temporal; Compose también confirmó su limpieza. |
+| Auditoría de entrega | Todos los jobs obligatorios aprobados y evidencias identificadas mediante SHA-256. |
+
+La muestra HTTP final fue 100 % sobre
+10 solicitudes; no representa disponibilidad
+continua ni un SLA. Los cinco errores provocados se contabilizan por separado.
+
+Las imágenes están disponibles en [usuarios](https://hub.docker.com/r/sebaore13/devops-usuarios/tags)
+y [estadísticas](https://hub.docker.com/r/sebaore13/devops-estadisticas/tags).
+La etiqueta contiene commit, ejecución e intento. Kubernetes utilizó las
+referencias por digest conservadas en el [comprobante de publicación](docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/publicacion.json).
+
+El [dashboard de la ejecución](https://sebaore.github.io/Devops_Ev-2/) presenta
+tiempos, cobertura, estados de los jobs y muestras HTTP. Su [HTML versionado](docs/index.html)
+y los [datos originales](docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/metricas-pipeline.json) permiten comprobar
+el origen de cada indicador.
+
+La ejecución acreditada utilizó `examen-pruebas`. El paso de CloudWatch estuvo
+**omitido**, por lo que estos resultados acreditan Prometheus, Kiali y el
+dashboard de CI, sin atribuir una publicación nueva en AWS ni una aprobación
+humana del entorno de promoción.
+
+## Evidencias conservadas
+
+| Registro | Contenido |
+| --- | --- |
+| [Ejecución](docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/ejecucion.json) | Commit, rama, tiempos y resultado de los jobs y pasos. |
+| [Pruebas](docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/pytest.xml) y [cobertura](docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/coverage.xml) | Resultados de Pytest ejecutado en el contenedor. |
+| [Control de secretos](docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/seguridad-secretos.json) | Escaneo del historial y autoprueba. |
+| [Quality Gate](docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/sonarqube-quality-gate.json) | Respuesta original de SonarQube. |
+| [Seguridad de imágenes](docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/seguridad-imagenes.json) | Conteos, hallazgos bloqueantes y referencias analizadas; los reportes completos y SBOM están en la misma carpeta. |
+| [Aceptación](docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/despliegue-simulado.json) | Comprobaciones de aplicación, persistencia y limpieza en Compose. |
+| [Kubernetes](docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/kubernetes.json) | Estado de nodos, pods, volumen, HPA, endpoints, solicitudes HTTP y limpieza. |
+| [Prometheus](docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/prometheus-metricas.json) y [Kiali](docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/kiali-grafo.json) | Métricas y grafo reales de la ejecución. |
+| [Registro público](docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/registro-verificado.json) | Comparación de digests entre Actions y Docker Hub. |
+| [Auditoría](docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/auditoria-entrega.json) | Controles obligatorios, estados y hashes de los reportes. |
+| [SHA-256](docs/evidencias/EXAMEN/2026-12-09/SHA256SUMS.txt) | Integridad de los archivos conservados. |
 
 ## Organización y trazabilidad
 

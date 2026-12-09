@@ -1,0 +1,83 @@
+LAST SEEN   TYPE      REASON                             OBJECT                                 MESSAGE
+4m40s       Normal    ScalingReplicaSet                  deployment/estadisticas                Scaled up replica set estadisticas-7448c69447 from 0 to 2
+4m40s       Normal    SuccessfulCreate                   replicaset/estadisticas-7448c69447     Created pod: estadisticas-7448c69447-q6wvf
+4m40s       Normal    Scheduled                          pod/estadisticas-7448c69447-q6wvf      Successfully assigned examen/estadisticas-7448c69447-q6wvf to examen-72ddc69734-worker
+4m40s       Normal    ScalingReplicaSet                  deployment/usuarios                    Scaled up replica set usuarios-54b94f8768 from 0 to 1
+4m40s       Normal    SuccessfulCreate                   replicaset/usuarios-54b94f8768         Created pod: usuarios-54b94f8768-w97vd
+4m40s       Normal    WaitForFirstConsumer               persistentvolumeclaim/usuarios-datos   waiting for first consumer to be created before binding
+4m40s       Normal    Scheduled                          pod/estadisticas-7448c69447-qvz6p      Successfully assigned examen/estadisticas-7448c69447-qvz6p to examen-72ddc69734-worker2
+4m40s       Normal    SuccessfulCreate                   replicaset/estadisticas-7448c69447     Created pod: estadisticas-7448c69447-qvz6p
+4m40s       Normal    ExternalProvisioning               persistentvolumeclaim/usuarios-datos   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+4m40s       Normal    NoPods                             poddisruptionbudget/estadisticas       No matching pods found
+4m40s       Normal    Provisioning                       persistentvolumeclaim/usuarios-datos   External provisioner is provisioning volume for claim "examen/usuarios-datos"
+4m39s       Normal    Pulled                             pod/estadisticas-7448c69447-q6wvf      Container image "docker.io/istio/proxyv2:1.32.1" already present on machine and can be accessed by the pod
+4m39s       Normal    Pulling                            pod/estadisticas-7448c69447-qvz6p      Pulling image "docker.io/istio/proxyv2:1.32.1"
+4m39s       Normal    Started                            pod/estadisticas-7448c69447-q6wvf      Container started
+4m39s       Normal    Created                            pod/estadisticas-7448c69447-q6wvf      Container created
+4m38s       Normal    Started                            pod/estadisticas-7448c69447-q6wvf      Container started
+4m38s       Normal    Started                            pod/estadisticas-7448c69447-qvz6p      Container started
+4m38s       Normal    Created                            pod/estadisticas-7448c69447-qvz6p      Container created
+4m38s       Normal    Pulled                             pod/estadisticas-7448c69447-qvz6p      Successfully pulled image "docker.io/istio/proxyv2:1.32.1" in 1.403s (1.403s including waiting). Image size: 97307961 bytes.
+4m38s       Normal    Created                            pod/estadisticas-7448c69447-q6wvf      Container created
+4m38s       Normal    Pulled                             pod/estadisticas-7448c69447-q6wvf      Container image "docker.io/istio/proxyv2:1.32.1" already present on machine and can be accessed by the pod
+4m37s       Normal    Pulled                             pod/estadisticas-7448c69447-qvz6p      Container image "docker.io/istio/proxyv2:1.32.1" already present on machine and can be accessed by the pod
+4m37s       Normal    Created                            pod/estadisticas-7448c69447-qvz6p      Container created
+4m37s       Normal    Started                            pod/estadisticas-7448c69447-qvz6p      Container started
+4m37s       Normal    Pulling                            pod/estadisticas-7448c69447-q6wvf      Pulling image "docker.io/sebaore13/devops-estadisticas@sha256:ecbf17054de53942469791d0815b34a63de044018aeb95f624ca386f2acfa3d0"
+4m36s       Normal    ProvisioningSucceeded              persistentvolumeclaim/usuarios-datos   Successfully provisioned volume pvc-f6ad8075-23f4-42d8-adb4-b10b8dccd23e
+4m36s       Normal    Scheduled                          pod/usuarios-54b94f8768-w97vd          Successfully assigned examen/usuarios-54b94f8768-w97vd to examen-72ddc69734-worker
+4m35s       Normal    Created                            pod/estadisticas-7448c69447-q6wvf      Container created
+4m35s       Normal    Started                            pod/usuarios-54b94f8768-w97vd          Container started
+4m35s       Normal    Created                            pod/usuarios-54b94f8768-w97vd          Container created
+4m35s       Normal    Pulled                             pod/usuarios-54b94f8768-w97vd          Container image "docker.io/istio/proxyv2:1.32.1" already present on machine and can be accessed by the pod
+4m35s       Normal    Pulling                            pod/estadisticas-7448c69447-qvz6p      Pulling image "docker.io/sebaore13/devops-estadisticas@sha256:ecbf17054de53942469791d0815b34a63de044018aeb95f624ca386f2acfa3d0"
+4m35s       Normal    Started                            pod/estadisticas-7448c69447-q6wvf      Container started
+4m35s       Normal    Pulled                             pod/estadisticas-7448c69447-q6wvf      Successfully pulled image "docker.io/sebaore13/devops-estadisticas@sha256:ecbf17054de53942469791d0815b34a63de044018aeb95f624ca386f2acfa3d0" in 2.49s (2.49s including waiting). Image size: 63103263 bytes.
+4m34s       Normal    Created                            pod/usuarios-54b94f8768-w97vd          Container created
+4m34s       Normal    Pulled                             pod/usuarios-54b94f8768-w97vd          Container image "docker.io/istio/proxyv2:1.32.1" already present on machine and can be accessed by the pod
+4m34s       Normal    Started                            pod/usuarios-54b94f8768-w97vd          Container started
+4m33s       Normal    Pulled                             pod/estadisticas-7448c69447-qvz6p      Successfully pulled image "docker.io/sebaore13/devops-estadisticas@sha256:ecbf17054de53942469791d0815b34a63de044018aeb95f624ca386f2acfa3d0" in 2.509s (2.509s including waiting). Image size: 63103263 bytes.
+4m33s       Normal    Created                            pod/estadisticas-7448c69447-qvz6p      Container created
+4m33s       Normal    Started                            pod/estadisticas-7448c69447-qvz6p      Container started
+4m32s       Normal    Pulling                            pod/usuarios-54b94f8768-w97vd          Pulling image "docker.io/sebaore13/devops-usuarios@sha256:1668053e6a803f6c3a8547889ff641fa589ede4f81972643b39c9ce1a25b5699"
+4m31s       Normal    Started                            pod/usuarios-54b94f8768-w97vd          Container started
+4m31s       Normal    Created                            pod/usuarios-54b94f8768-w97vd          Container created
+4m31s       Normal    Pulled                             pod/usuarios-54b94f8768-w97vd          Successfully pulled image "docker.io/sebaore13/devops-usuarios@sha256:1668053e6a803f6c3a8547889ff641fa589ede4f81972643b39c9ce1a25b5699" in 1.282s (1.282s including waiting). Image size: 76160535 bytes.
+4m25s       Warning   FailedGetContainerResourceMetric   horizontalpodautoscaler/estadisticas   failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+4m25s       Warning   FailedComputeMetricsReplicas       horizontalpodautoscaler/estadisticas   invalid metrics (1 invalid out of 1), first error is: failed to get estadisticas container metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+4m19s       Normal    SuccessfulDelete                   replicaset/usuarios-54b94f8768         Deleted pod: usuarios-54b94f8768-w97vd
+4m19s       Normal    Killing                            pod/usuarios-54b94f8768-w97vd          Stopping container usuarios
+4m19s       Normal    Killing                            pod/usuarios-54b94f8768-w97vd          Stopping container istio-proxy
+4m19s       Normal    ScalingReplicaSet                  deployment/usuarios                    Scaled down replica set usuarios-54b94f8768 from 1 to 0
+4m18s       Normal    Scheduled                          pod/usuarios-85fccfd5cc-vkwr5          Successfully assigned examen/usuarios-85fccfd5cc-vkwr5 to examen-72ddc69734-worker
+4m18s       Normal    SuccessfulCreate                   replicaset/usuarios-85fccfd5cc         Created pod: usuarios-85fccfd5cc-vkwr5
+4m18s       Normal    ScalingReplicaSet                  deployment/usuarios                    Scaled up replica set usuarios-85fccfd5cc from 0 to 1
+4m17s       Normal    Started                            pod/usuarios-85fccfd5cc-vkwr5          Container started
+4m17s       Normal    Created                            pod/usuarios-85fccfd5cc-vkwr5          Container created
+4m17s       Normal    Pulled                             pod/usuarios-85fccfd5cc-vkwr5          Container image "docker.io/istio/proxyv2:1.32.1" already present on machine and can be accessed by the pod
+4m16s       Normal    Created                            pod/usuarios-85fccfd5cc-vkwr5          Container created
+4m16s       Normal    Pulled                             pod/usuarios-85fccfd5cc-vkwr5          Container image "docker.io/istio/proxyv2:1.32.1" already present on machine and can be accessed by the pod
+4m16s       Normal    Started                            pod/usuarios-85fccfd5cc-vkwr5          Container started
+4m15s       Normal    Pulled                             pod/usuarios-85fccfd5cc-vkwr5          Container image "docker.io/sebaore13/devops-usuarios@sha256:1668053e6a803f6c3a8547889ff641fa589ede4f81972643b39c9ce1a25b5699" already present on machine and can be accessed by the pod
+4m15s       Normal    Started                            pod/usuarios-85fccfd5cc-vkwr5          Container started
+4m15s       Normal    Created                            pod/usuarios-85fccfd5cc-vkwr5          Container created
+3m55s       Warning   FailedGetContainerResourceMetric   horizontalpodautoscaler/estadisticas   failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+3m55s       Warning   FailedComputeMetricsReplicas       horizontalpodautoscaler/estadisticas   invalid metrics (1 invalid out of 1), first error is: failed to get estadisticas container metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+3m10s       Normal    ScalingReplicaSet                  deployment/estadisticas                Scaled up replica set estadisticas-7448c69447 from 2 to 3
+3m10s       Normal    SuccessfulCreate                   replicaset/estadisticas-7448c69447     Created pod: estadisticas-7448c69447-wgdjj
+3m10s       Normal    Scheduled                          pod/estadisticas-7448c69447-wgdjj      Successfully assigned examen/estadisticas-7448c69447-wgdjj to examen-72ddc69734-worker
+3m10s       Normal    SuccessfulRescale                  horizontalpodautoscaler/estadisticas   New size: 3; reason: cpu container resource utilization (percentage of request) above target
+3m9s        Normal    Created                            pod/estadisticas-7448c69447-wgdjj      Container created
+3m9s        Normal    Pulled                             pod/estadisticas-7448c69447-wgdjj      Container image "docker.io/istio/proxyv2:1.32.1" already present on machine and can be accessed by the pod
+3m9s        Normal    Started                            pod/estadisticas-7448c69447-wgdjj      Container started
+3m8s        Normal    Started                            pod/estadisticas-7448c69447-wgdjj      Container started
+3m8s        Normal    Pulled                             pod/estadisticas-7448c69447-wgdjj      Container image "docker.io/istio/proxyv2:1.32.1" already present on machine and can be accessed by the pod
+3m8s        Normal    Created                            pod/estadisticas-7448c69447-wgdjj      Container created
+3m7s        Normal    Started                            pod/estadisticas-7448c69447-wgdjj      Container started
+3m7s        Normal    Created                            pod/estadisticas-7448c69447-wgdjj      Container created
+3m7s        Normal    Pulled                             pod/estadisticas-7448c69447-wgdjj      Container image "docker.io/sebaore13/devops-estadisticas@sha256:ecbf17054de53942469791d0815b34a63de044018aeb95f624ca386f2acfa3d0" already present on machine and can be accessed by the pod
+69s         Normal    Killing                            pod/estadisticas-7448c69447-wgdjj      Stopping container istio-proxy
+69s         Normal    SuccessfulDelete                   replicaset/estadisticas-7448c69447     Deleted pod: estadisticas-7448c69447-wgdjj
+69s         Normal    SuccessfulRescale                  horizontalpodautoscaler/estadisticas   New size: 2; reason: All metrics below target
+69s         Normal    ScalingReplicaSet                  deployment/estadisticas                Scaled down replica set estadisticas-7448c69447 from 3 to 2
+69s         Normal    Killing                            pod/estadisticas-7448c69447-wgdjj      Stopping container estadisticas

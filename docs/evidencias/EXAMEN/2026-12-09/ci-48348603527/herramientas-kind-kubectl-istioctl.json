@@ -1,0 +1,20 @@
+[
+  {
+    "tool": "kind",
+    "version": "v0.33.0",
+    "archive_sha256": "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d",
+    "binary_sha256": "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d"
+  },
+  {
+    "tool": "kubectl",
+    "version": "v1.36.4",
+    "archive_sha256": "8b8f088da2dab964f853b38464033b1be15ede2839eca751482357c45abdd05a",
+    "binary_sha256": "8b8f088da2dab964f853b38464033b1be15ede2839eca751482357c45abdd05a"
+  },
+  {
+    "tool": "istioctl",
+    "version": "1.32.1",
+    "archive_sha256": "a658dc3b11cfcf765f4c7511a4be6783330825d19c16c2d518cdba6d7d9575ad",
+    "binary_sha256": "174aa1945b0a1ce8512c0cba81205e26602991522a5290b06b531ca801f63f8f"
+  }
+]

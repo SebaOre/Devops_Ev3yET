@@ -1,0 +1,375 @@
+{
+  "account": "431002671892",
+  "region": "us-east-1",
+  "namespace": "DOY0101/Examen",
+  "dashboard": "DevOps-Examen-Transversal",
+  "log_group": "/devops/examen/pipeline",
+  "log_stream": "48356246581-1",
+  "published_metrics": [
+    {
+      "MetricName": "BuildDuration",
+      "Dimensions": [
+        {
+          "Name": "Repository",
+          "Value": "SebaOre/Devops_Ev-2"
+        },
+        {
+          "Name": "Branch",
+          "Value": "examen-transversal"
+        }
+      ],
+      "Timestamp": "2026-12-09T17:18:51.445851+00:00",
+      "Value": 95.0,
+      "Unit": "Seconds"
+    },
+    {
+      "MetricName": "Coverage",
+      "Dimensions": [
+        {
+          "Name": "Repository",
+          "Value": "SebaOre/Devops_Ev-2"
+        },
+        {
+          "Name": "Branch",
+          "Value": "examen-transversal"
+        }
+      ],
+      "Timestamp": "2026-12-09T17:18:51.445851+00:00",
+      "Value": 99.6,
+      "Unit": "Percent"
+    },
+    {
+      "MetricName": "FailedJobs",
+      "Dimensions": [
+        {
+          "Name": "Repository",
+          "Value": "SebaOre/Devops_Ev-2"
+        },
+        {
+          "Name": "Branch",
+          "Value": "examen-transversal"
+        }
+      ],
+      "Timestamp": "2026-12-09T17:18:51.445851+00:00",
+      "Value": 0,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "HttpAvailability",
+      "Dimensions": [
+        {
+          "Name": "Repository",
+          "Value": "SebaOre/Devops_Ev-2"
+        },
+        {
+          "Name": "Branch",
+          "Value": "examen-transversal"
+        }
+      ],
+      "Timestamp": "2026-12-09T17:18:51.445851+00:00",
+      "Value": 100.0,
+      "Unit": "Percent"
+    },
+    {
+      "MetricName": "ControlledHttpErrors",
+      "Dimensions": [
+        {
+          "Name": "Repository",
+          "Value": "SebaOre/Devops_Ev-2"
+        },
+        {
+          "Name": "Branch",
+          "Value": "examen-transversal"
+        }
+      ],
+      "Timestamp": "2026-12-09T17:17:14.234475+00:00",
+      "Value": 5,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "NodeCpuMillicores",
+      "Dimensions": [
+        {
+          "Name": "Repository",
+          "Value": "SebaOre/Devops_Ev-2"
+        },
+        {
+          "Name": "Branch",
+          "Value": "examen-transversal"
+        },
+        {
+          "Name": "Node",
+          "Value": "control-plane"
+        }
+      ],
+      "Timestamp": "2026-12-09T17:14:52Z",
+      "Value": 87.588799,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "NodeMemory",
+      "Dimensions": [
+        {
+          "Name": "Repository",
+          "Value": "SebaOre/Devops_Ev-2"
+        },
+        {
+          "Name": "Branch",
+          "Value": "examen-transversal"
+        },
+        {
+          "Name": "Node",
+          "Value": "control-plane"
+        }
+      ],
+      "Timestamp": "2026-12-09T17:14:52Z",
+      "Value": 861683712.0,
+      "Unit": "Bytes"
+    },
+    {
+      "MetricName": "NodeCpuMillicores",
+      "Dimensions": [
+        {
+          "Name": "Repository",
+          "Value": "SebaOre/Devops_Ev-2"
+        },
+        {
+          "Name": "Branch",
+          "Value": "examen-transversal"
+        },
+        {
+          "Name": "Node",
+          "Value": "worker"
+        }
+      ],
+      "Timestamp": "2026-12-09T17:14:49Z",
+      "Value": 329.552613,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "NodeMemory",
+      "Dimensions": [
+        {
+          "Name": "Repository",
+          "Value": "SebaOre/Devops_Ev-2"
+        },
+        {
+          "Name": "Branch",
+          "Value": "examen-transversal"
+        },
+        {
+          "Name": "Node",
+          "Value": "worker"
+        }
+      ],
+      "Timestamp": "2026-12-09T17:14:49Z",
+      "Value": 498446336.0,
+      "Unit": "Bytes"
+    },
+    {
+      "MetricName": "NodeCpuMillicores",
+      "Dimensions": [
+        {
+          "Name": "Repository",
+          "Value": "SebaOre/Devops_Ev-2"
+        },
+        {
+          "Name": "Branch",
+          "Value": "examen-transversal"
+        },
+        {
+          "Name": "Node",
+          "Value": "worker2"
+        }
+      ],
+      "Timestamp": "2026-12-09T17:14:49Z",
+      "Value": 354.194183,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "NodeMemory",
+      "Dimensions": [
+        {
+          "Name": "Repository",
+          "Value": "SebaOre/Devops_Ev-2"
+        },
+        {
+          "Name": "Branch",
+          "Value": "examen-transversal"
+        },
+        {
+          "Name": "Node",
+          "Value": "worker2"
+        }
+      ],
+      "Timestamp": "2026-12-09T17:14:49Z",
+      "Value": 513871872.0,
+      "Unit": "Bytes"
+    },
+    {
+      "MetricName": "NodeCpuMillicores",
+      "Dimensions": [
+        {
+          "Name": "Repository",
+          "Value": "SebaOre/Devops_Ev-2"
+        },
+        {
+          "Name": "Branch",
+          "Value": "examen-transversal"
+        },
+        {
+          "Name": "Node",
+          "Value": "control-plane"
+        }
+      ],
+      "Timestamp": "2026-12-09T17:18:22Z",
+      "Value": 85.888899,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "NodeMemory",
+      "Dimensions": [
+        {
+          "Name": "Repository",
+          "Value": "SebaOre/Devops_Ev-2"
+        },
+        {
+          "Name": "Branch",
+          "Value": "examen-transversal"
+        },
+        {
+          "Name": "Node",
+          "Value": "control-plane"
+        }
+      ],
+      "Timestamp": "2026-12-09T17:18:22Z",
+      "Value": 875294720.0,
+      "Unit": "Bytes"
+    },
+    {
+      "MetricName": "NodeCpuMillicores",
+      "Dimensions": [
+        {
+          "Name": "Repository",
+          "Value": "SebaOre/Devops_Ev-2"
+        },
+        {
+          "Name": "Branch",
+          "Value": "examen-transversal"
+        },
+        {
+          "Name": "Node",
+          "Value": "worker"
+        }
+      ],
+      "Timestamp": "2026-12-09T17:18:19Z",
+      "Value": 35.845923,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "NodeMemory",
+      "Dimensions": [
+        {
+          "Name": "Repository",
+          "Value": "SebaOre/Devops_Ev-2"
+        },
+        {
+          "Name": "Branch",
+          "Value": "examen-transversal"
+        },
+        {
+          "Name": "Node",
+          "Value": "worker"
+        }
+      ],
+      "Timestamp": "2026-12-09T17:18:19Z",
+      "Value": 495398912.0,
+      "Unit": "Bytes"
+    },
+    {
+      "MetricName": "NodeCpuMillicores",
+      "Dimensions": [
+        {
+          "Name": "Repository",
+          "Value": "SebaOre/Devops_Ev-2"
+        },
+        {
+          "Name": "Branch",
+          "Value": "examen-transversal"
+        },
+        {
+          "Name": "Node",
+          "Value": "worker2"
+        }
+      ],
+      "Timestamp": "2026-12-09T17:18:19Z",
+      "Value": 31.380409,
+      "Unit": "Count"
+    },
+    {
+      "MetricName": "NodeMemory",
+      "Dimensions": [
+        {
+          "Name": "Repository",
+          "Value": "SebaOre/Devops_Ev-2"
+        },
+        {
+          "Name": "Branch",
+          "Value": "examen-transversal"
+        },
+        {
+          "Name": "Node",
+          "Value": "worker2"
+        }
+      ],
+      "Timestamp": "2026-12-09T17:18:19Z",
+      "Value": 526995456.0,
+      "Unit": "Bytes"
+    }
+  ],
+  "alarm": {
+    "MetricAlarms": [
+      {
+        "AlarmName": "DevOps-Examen-ControlHTTP",
+        "AlarmArn": "arn:aws:cloudwatch:us-east-1:431002671892:alarm:DevOps-Examen-ControlHTTP",
+        "AlarmDescription": "Prueba controlada HTTP 500 del examen; sin acciones de notificacion.",
+        "AlarmConfigurationUpdatedTimestamp": "2026-12-09T17:18:55.847000+00:00",
+        "ActionsEnabled": true,
+        "OKActions": [],
+        "AlarmActions": [],
+        "InsufficientDataActions": [],
+        "StateValue": "ALARM",
+        "StateReason": "Threshold Crossed: 1 out of the last 15 datapoints [5.0 (09/12/26 17:17:00)] was greater than or equal to the threshold (1.0) and 14 missing datapoints were treated as [NonBreaching] (minimum 1 datapoint for OK -> ALARM transition).",
+        "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T17:20:29.997+0000\",\"startDate\":\"2026-12-09T17:17:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[5.0],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T17:17:00.000+0000\",\"sampleCount\":1.0,\"value\":5.0}]}",
+        "StateUpdatedTimestamp": "2026-12-09T17:20:29.999000+00:00",
+        "MetricName": "ControlledHttpErrors",
+        "Namespace": "DOY0101/Examen",
+        "Statistic": "Sum",
+        "Dimensions": [
+          {
+            "Name": "Repository",
+            "Value": "SebaOre/Devops_Ev-2"
+          },
+          {
+            "Name": "Branch",
+            "Value": "examen-transversal"
+          }
+        ],
+        "Period": 60,
+        "EvaluationPeriods": 15,
+        "DatapointsToAlarm": 1,
+        "Threshold": 1.0,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "StateTransitionedTimestamp": "2026-12-09T17:20:29.999000+00:00"
+      }
+    ],
+    "CompositeAlarms": [],
+    "LogAlarms": []
+  },
+  "revision": "991fd1afc4e5fd4f83fea48e98d2b8286c4f06d4",
+  "run_id": "48356246581",
+  "timestamp_utc": "2026-12-09T17:18:51.445851+00:00",
+  "status": "passed",
+  "alarm_control_test": "observed"
+}

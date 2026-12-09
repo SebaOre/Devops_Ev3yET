@@ -1,0 +1,21 @@
+{
+  "revision": "991fd1afc4e5fd4f83fea48e98d2b8286c4f06d4",
+  "registry": "docker.io",
+  "username": "sebaore13",
+  "timestamp_utc": "2026-12-09T17:07:30.240062+00:00",
+  "status": "passed",
+  "images": {
+    "usuarios": {
+      "tag": "docker.io/sebaore13/devops-usuarios:991fd1afc4e5fd4f83fea48e98d2b8286c4f06d4-48356246581-1",
+      "digest": "sha256:75129012a4d571875151d5aebaf3bc21a267012d045def881aa08ca4477aa97c",
+      "reference": "docker.io/sebaore13/devops-usuarios@sha256:75129012a4d571875151d5aebaf3bc21a267012d045def881aa08ca4477aa97c",
+      "image_id": "sha256:856061c1a7c37eb3cabe1b50c2d7fa894f2da19b0ff02cbc868ed3359cd0c283"
+    },
+    "estadisticas": {
+      "tag": "docker.io/sebaore13/devops-estadisticas:991fd1afc4e5fd4f83fea48e98d2b8286c4f06d4-48356246581-1",
+      "digest": "sha256:fc89f5032cf508d33bc3ee4c8a441d8b7fd776fad64c89823c89c5b9c3d73a6f",
+      "reference": "docker.io/sebaore13/devops-estadisticas@sha256:fc89f5032cf508d33bc3ee4c8a441d8b7fd776fad64c89823c89c5b9c3d73a6f",
+      "image_id": "sha256:124a1f2bcd81ebea5cc689bae6c30308a955afd795693fd7f0dc9dabdeda3e46"
+    }
+  }
+}

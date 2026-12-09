@@ -1,0 +1,151 @@
+{
+  "generated_at_utc": "2026-12-09T17:18:48.418333+00:00",
+  "run_id": "48356246581",
+  "run_url": "https://github.com/SebaOre/Devops_Ev-2/actions/runs/48356246581",
+  "revision": "991fd1afc4e5fd4f83fea48e98d2b8286c4f06d4",
+  "source_head_sha": "991fd1afc4e5fd4f83fea48e98d2b8286c4f06d4",
+  "branch": "examen-transversal",
+  "jobs": [
+    {
+      "name": "Secretos y autoprueba del detector",
+      "status": "completed",
+      "conclusion": "success",
+      "seconds": 14.0
+    },
+    {
+      "name": "Pruebas en contenedor y dependencias",
+      "status": "completed",
+      "conclusion": "success",
+      "seconds": 42.0
+    },
+    {
+      "name": "SonarQube - Quality Gate",
+      "status": "completed",
+      "conclusion": "success",
+      "seconds": 130.0
+    },
+    {
+      "name": "Construir y escanear imagenes",
+      "status": "completed",
+      "conclusion": "success",
+      "seconds": 95.0
+    },
+    {
+      "name": "Aceptacion previa a la promocion",
+      "status": "completed",
+      "conclusion": "success",
+      "seconds": 43.0
+    },
+    {
+      "name": "Publicar imagenes en Docker Hub",
+      "status": "completed",
+      "conclusion": "success",
+      "seconds": 36.0
+    },
+    {
+      "name": "Kubernetes, escalado y observabilidad",
+      "status": "completed",
+      "conclusion": "success",
+      "seconds": 425.0
+    }
+  ],
+  "coverage_combined_percent": 99.6,
+  "build_duration_seconds": 95.0,
+  "failed_jobs": 0,
+  "http_availability_percent": 100.0,
+  "http_final_samples": 10,
+  "controlled_http_errors": 5,
+  "controlled_http_samples": [
+    {
+      "phase": "fallo-controlado",
+      "timestamp_utc": "2026-12-09T17:17:14.226423+00:00",
+      "method": "GET",
+      "route": "/stats",
+      "status": 500,
+      "milliseconds": 4.202
+    },
+    {
+      "phase": "fallo-controlado",
+      "timestamp_utc": "2026-12-09T17:17:14.229767+00:00",
+      "method": "GET",
+      "route": "/stats",
+      "status": 500,
+      "milliseconds": 3.324
+    },
+    {
+      "phase": "fallo-controlado",
+      "timestamp_utc": "2026-12-09T17:17:14.231368+00:00",
+      "method": "GET",
+      "route": "/stats",
+      "status": 500,
+      "milliseconds": 1.59
+    },
+    {
+      "phase": "fallo-controlado",
+      "timestamp_utc": "2026-12-09T17:17:14.232844+00:00",
+      "method": "GET",
+      "route": "/stats",
+      "status": 500,
+      "milliseconds": 1.464
+    },
+    {
+      "phase": "fallo-controlado",
+      "timestamp_utc": "2026-12-09T17:17:14.234475+00:00",
+      "method": "GET",
+      "route": "/stats",
+      "status": 500,
+      "milliseconds": 1.619
+    }
+  ],
+  "kubernetes_status": "passed",
+  "cleanup": {
+    "completed": true,
+    "containers": [],
+    "volumes": [],
+    "preexisting_kind_network_preserved": false
+  },
+  "node_resources": [
+    {
+      "node": "examen-903fa596a4-control-plane",
+      "phase": "escalado",
+      "timestamp_utc": "2026-12-09T17:14:52Z",
+      "cpu_millicores": 87.588799,
+      "memory_bytes": 861683712.0
+    },
+    {
+      "node": "examen-903fa596a4-worker",
+      "phase": "escalado",
+      "timestamp_utc": "2026-12-09T17:14:49Z",
+      "cpu_millicores": 329.552613,
+      "memory_bytes": 498446336.0
+    },
+    {
+      "node": "examen-903fa596a4-worker2",
+      "phase": "escalado",
+      "timestamp_utc": "2026-12-09T17:14:49Z",
+      "cpu_millicores": 354.194183,
+      "memory_bytes": 513871872.0
+    },
+    {
+      "node": "examen-903fa596a4-control-plane",
+      "phase": "final",
+      "timestamp_utc": "2026-12-09T17:18:22Z",
+      "cpu_millicores": 85.888899,
+      "memory_bytes": 875294720.0
+    },
+    {
+      "node": "examen-903fa596a4-worker",
+      "phase": "final",
+      "timestamp_utc": "2026-12-09T17:18:19Z",
+      "cpu_millicores": 35.845923,
+      "memory_bytes": 495398912.0
+    },
+    {
+      "node": "examen-903fa596a4-worker2",
+      "phase": "final",
+      "timestamp_utc": "2026-12-09T17:18:19Z",
+      "cpu_millicores": 31.380409,
+      "memory_bytes": 526995456.0
+    }
+  ]
+}

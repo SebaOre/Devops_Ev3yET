@@ -1,0 +1,280 @@
+{
+  "timestamp": 1796836685,
+  "duration": 300,
+  "graphType": "app",
+  "elements": {
+    "nodes": [
+      {
+        "data": {
+          "id": "6d7bcf53ebc855dded64fd7548742a8a183299105585e80ab4e2285562f3649e",
+          "nodeType": "box",
+          "cluster": "Kubernetes",
+          "namespace": "examen",
+          "app": "estadisticas",
+          "healthData": null,
+          "isBox": "app"
+        }
+      },
+      {
+        "data": {
+          "id": "b4994c782807b70b636fb3a930e76d47d1cae693efe82b4aae267a4e954877e7",
+          "nodeType": "box",
+          "cluster": "Kubernetes",
+          "namespace": "examen",
+          "app": "usuarios",
+          "healthData": null,
+          "isBox": "app"
+        }
+      },
+      {
+        "data": {
+          "id": "7d81fa87c0873b4d1c793ea8e0a5e7b54e165b1f903be3c5119395e16416bf84",
+          "parent": "6d7bcf53ebc855dded64fd7548742a8a183299105585e80ab4e2285562f3649e",
+          "nodeType": "app",
+          "cluster": "Kubernetes",
+          "namespace": "examen",
+          "app": "estadisticas",
+          "destServices": [
+            {
+              "cluster": "Kubernetes",
+              "namespace": "examen",
+              "name": "estadisticas"
+            }
+          ],
+          "traffic": [
+            {
+              "protocol": "http",
+              "rates": {
+                "httpIn": "0.16",
+                "httpOut": "0.18"
+              }
+            }
+          ],
+          "healthData": null,
+          "hasCB": true
+        }
+      },
+      {
+        "data": {
+          "id": "41f87df8e815e8d18938e5abbbf0162abd2b712dc490db68219d0d0f55d85207",
+          "parent": "6d7bcf53ebc855dded64fd7548742a8a183299105585e80ab4e2285562f3649e",
+          "nodeType": "service",
+          "cluster": "Kubernetes",
+          "namespace": "examen",
+          "app": "estadisticas",
+          "service": "estadisticas",
+          "destServices": [
+            {
+              "cluster": "Kubernetes",
+              "namespace": "examen",
+              "name": "estadisticas"
+            }
+          ],
+          "traffic": [
+            {
+              "protocol": "http",
+              "rates": {
+                "httpIn": "0.16",
+                "httpOut": "0.16"
+              }
+            }
+          ],
+          "healthData": null,
+          "hasCB": true,
+          "hasFaultInjection": true,
+          "hasRequestRouting": true,
+          "hasRequestTimeout": true,
+          "hasVS": {
+            "hostnames": [
+              "*"
+            ]
+          },
+          "isInjected": true
+        }
+      },
+      {
+        "data": {
+          "id": "163b937726e983e0533dfa1838c8ef89597366dc624a2e1bf969015a1384357e",
+          "parent": "b4994c782807b70b636fb3a930e76d47d1cae693efe82b4aae267a4e954877e7",
+          "nodeType": "app",
+          "cluster": "Kubernetes",
+          "namespace": "examen",
+          "app": "usuarios",
+          "destServices": [
+            {
+              "cluster": "Kubernetes",
+              "namespace": "examen",
+              "name": "usuarios"
+            }
+          ],
+          "traffic": [
+            {
+              "protocol": "http",
+              "rates": {
+                "httpIn": "0.18"
+              }
+            }
+          ],
+          "healthData": null,
+          "hasCB": true
+        }
+      },
+      {
+        "data": {
+          "id": "7652dbbc5102f2a8a444418c3972ce5827705d43a72ac4a0c4545cfc70ec4644",
+          "parent": "b4994c782807b70b636fb3a930e76d47d1cae693efe82b4aae267a4e954877e7",
+          "nodeType": "service",
+          "cluster": "Kubernetes",
+          "namespace": "examen",
+          "app": "usuarios",
+          "service": "usuarios",
+          "destServices": [
+            {
+              "cluster": "Kubernetes",
+              "namespace": "examen",
+              "name": "usuarios"
+            }
+          ],
+          "traffic": [
+            {
+              "protocol": "http",
+              "rates": {
+                "httpIn": "0.18",
+                "httpOut": "0.18"
+              }
+            }
+          ],
+          "healthData": null,
+          "hasCB": true,
+          "hasFaultInjection": true,
+          "hasRequestRouting": true,
+          "hasRequestTimeout": true,
+          "hasVS": {
+            "hostnames": [
+              "*"
+            ]
+          },
+          "isInjected": true
+        }
+      },
+      {
+        "data": {
+          "id": "77fb63911fe3205843d3c586c2586accb9691832a35b75e12d271015620463c3",
+          "nodeType": "app",
+          "cluster": "Kubernetes",
+          "namespace": "istio-system",
+          "app": "istio-ingressgateway",
+          "traffic": [
+            {
+              "protocol": "http",
+              "rates": {
+                "httpOut": "0.16"
+              }
+            }
+          ],
+          "healthData": null,
+          "isOutside": true,
+          "isRoot": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "data": {
+          "id": "a0094290ef4e183240b48c4d403497f4558a885338ceafe743632bd9e8e8ee07",
+          "source": "41f87df8e815e8d18938e5abbbf0162abd2b712dc490db68219d0d0f55d85207",
+          "target": "7d81fa87c0873b4d1c793ea8e0a5e7b54e165b1f903be3c5119395e16416bf84",
+          "traffic": {
+            "protocol": "http",
+            "rates": {
+              "http": "0.16",
+              "httpPercentReq": "100.0"
+            },
+            "responses": {
+              "200": {
+                "flags": {
+                  "-": "100.0"
+                },
+                "hosts": {
+                  "estadisticas.examen.svc.cluster.local": "100.0"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "7b91b3dcec84729c1661ebe960b468658dea7c7cb67cc94a152fcb65d6162066",
+          "source": "7652dbbc5102f2a8a444418c3972ce5827705d43a72ac4a0c4545cfc70ec4644",
+          "target": "163b937726e983e0533dfa1838c8ef89597366dc624a2e1bf969015a1384357e",
+          "traffic": {
+            "protocol": "http",
+            "rates": {
+              "http": "0.18",
+              "httpPercentReq": "100.0"
+            },
+            "responses": {
+              "200": {
+                "flags": {
+                  "-": "100.0"
+                },
+                "hosts": {
+                  "usuarios.examen.svc.cluster.local": "100.0"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "a23639709741ad9006408d4610a4398f7b288eef17004cde69546f433d1976ef",
+          "source": "77fb63911fe3205843d3c586c2586accb9691832a35b75e12d271015620463c3",
+          "target": "41f87df8e815e8d18938e5abbbf0162abd2b712dc490db68219d0d0f55d85207",
+          "traffic": {
+            "protocol": "http",
+            "rates": {
+              "http": "0.16",
+              "httpPercentReq": "100.0"
+            },
+            "responses": {
+              "200": {
+                "flags": {
+                  "-": "100.0"
+                },
+                "hosts": {
+                  "estadisticas.examen.svc.cluster.local": "100.0"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "33c6553bd08ced7a40a6c5f376e19d423307182a53e166b157831fcba61ac498",
+          "source": "7d81fa87c0873b4d1c793ea8e0a5e7b54e165b1f903be3c5119395e16416bf84",
+          "target": "7652dbbc5102f2a8a444418c3972ce5827705d43a72ac4a0c4545cfc70ec4644",
+          "traffic": {
+            "protocol": "http",
+            "rates": {
+              "http": "0.18",
+              "httpPercentReq": "100.0"
+            },
+            "responses": {
+              "200": {
+                "flags": {
+                  "-": "100.0"
+                },
+                "hosts": {
+                  "usuarios.examen.svc.cluster.local": "100.0"
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

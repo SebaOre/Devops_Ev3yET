@@ -1,0 +1,550 @@
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.438430Z	info	FLAG: --vklog="0"
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.438436Z	info	Version 1.32.1-bb2b5b93fe0eb525c307b4f62fa98a01bc4dfd39-Clean
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.438552Z	info	Proxy role	ips=[10.244.1.6] type=sidecar id=estadisticas-6858567894-qqmb6.examen domain=examen.svc.cluster.local
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.438603Z	info	Apply proxy config from env {}
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.439526Z	info	cpu limit detected as 2, setting concurrency
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.439741Z	info	Effective config: binaryPath: /usr/local/bin/envoy
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] concurrency: 2
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] configPath: ./etc/istio/proxy
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] controlPlaneAuthPolicy: MUTUAL_TLS
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] discoveryAddress: istiod.istio-system.svc:15012
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] drainDuration: 45s
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] proxyAdminPort: 15000
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] serviceCluster: istio-proxy
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] statNameLength: 189
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] statusPort: 15020
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] terminationDrainDuration: 5s
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.439748Z	info	JWT policy is third-party-jwt
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.439769Z	info	using credential fetcher of JWT type in cluster.local trust domain
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.541533Z	info	Opening status port 15020
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.541547Z	info	Starting default Istio SDS Server
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.541830Z	info	CA Endpoint istiod.istio-system.svc:15012, provider Citadel
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.541904Z	info	Using CA istiod.istio-system.svc:15012 cert with certs: var/run/secrets/istio/root-cert.pem
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.544009Z	info	xdsproxy	Initializing with upstream address "istiod.istio-system.svc:15012" and cluster "Kubernetes"
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.546491Z	info	Pilot SAN: [istiod.istio-system.svc]
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.547276Z	info	Starting proxy agent
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.547309Z	info	Envoy command: [-c etc/istio/proxy/envoy-rev.json --drain-time-s 45 --drain-strategy immediate --local-address-ip-version v4 --file-flush-interval-msec 1000 --disable-hot-restart --allow-unknown-static-fields -l warning --component-log-level misc:error --skip-deprecated-logs --concurrency 2]
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.551239Z	info	sds	Starting SDS grpc server
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.551254Z	info	sds	Starting SDS server for workload certificates, will listen on "var/run/secrets/workload-spiffe-uds/socket"
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.615298Z	info	xdsproxy	connected to delta upstream XDS server: istiod.istio-system.svc:15012	id=1
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.627000Z	info	cache	generated new workload certificate	resourceName=default latency=82.15616ms ttl=23h59m59.373003145s
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.627025Z	info	cache	Root cert has changed, start rotating root cert
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.627051Z	info	cache	returned workload trust anchor from cache	ttl=23h59m59.372949103s
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.638944Z	info	ads	ADS: new connection for node:1
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.639000Z	info	ads	ADS: new connection for node:2
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.639040Z	info	cache	returned workload trust anchor from cache	ttl=23h59m59.360961572s
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:34.639171Z	info	cache	returned workload certificate from cache	ttl=23h59m59.360830298s
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:35.354418Z	info	Readiness succeeded in 918.690269ms
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] 2026-12-09T17:13:35.354765Z	info	Envoy proxy is ready
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:13:52.554Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 5 5 "-" "Python-urllib/3.11" "d10a9a10-d2b8-4490-b015-fb49253017b4" "usuarios:8000" "10.244.1.8:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51544 10.96.173.144:8000 10.244.1.6:35340 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:13:52.546Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 18 18 "10.244.1.2" "Python-urllib/3.11" "53a20f42-0d05-48b4-9520-1ae68f0264ac" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:52950 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:13:52.631Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 245 2 2 "-" "Python-urllib/3.11" "5b5decce-9a24-4679-b383-c7e277ad1fa2" "usuarios:8000" "10.244.1.8:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51546 10.96.173.144:8000 10.244.1.6:35352 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:13:52.629Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 72 6 6 "10.244.1.2" "Python-urllib/3.11" "d0c20091-5ac7-49a4-bb6c-f640e135cd75" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:52966 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:14:07.441Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 503 UH no_healthy_upstream - "-" 0 19 0 - "-" "Python-urllib/3.11" "9fa76b1a-c23a-45b4-bfec-c80e077cc55e" "usuarios:8000" "-" outbound|8000||usuarios.examen.svc.cluster.local - 10.96.173.144:8000 10.244.1.6:39848 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:14:07.439Z] "GET /stats HTTP/1.1" 503 - via_upstream - "-" 0 72 4 4 "10.244.1.2" "Python-urllib/3.11" "0b83baac-7a31-4a0d-aa28-5f2e55c22710" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:59604 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:14:07.491Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 503 UH no_healthy_upstream - "-" 0 19 0 - "-" "Python-urllib/3.11" "4d8282fd-e827-48ae-a8f1-625aebe3b17b" "usuarios:8000" "-" outbound|8000||usuarios.examen.svc.cluster.local - 10.96.173.144:8000 10.244.1.6:39856 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:14:07.489Z] "GET /stats HTTP/1.1" 503 - via_upstream - "-" 0 72 1 1 "10.244.1.2" "Python-urllib/3.11" "0b83baac-7a31-4a0d-aa28-5f2e55c22710" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:59604 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:14:08.538Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 5 5 "-" "Python-urllib/3.11" "ea31f21b-22f5-4f9a-8590-1bd65c76c8d2" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:46904 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:14:08.537Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 8 7 "10.244.1.2" "Python-urllib/3.11" "524a0973-cee5-42cf-9613-d4a4e6e0a0a7" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:45924 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:15:09.172Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 1 "-" "Python-urllib/3.11" "5ba9535f-5aa0-46b2-afb2-c2a84d96aaee" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:53220 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:15:09.161Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 14 13 "10.244.1.2" "Python-urllib/3.11" "65e9acda-7dbe-459d-afb4-ba99501a44b9" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:60342 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:15:09.179Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "ae0758d6-4943-43c3-8ff8-0f7d2ac5933c" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:53234 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:15:09.178Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 3 3 "10.244.1.2" "Python-urllib/3.11" "a3be0d7b-1103-463e-b25c-bb496bf88a77" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:60348 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:15:09.243Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "ce3141c8-5fb7-449e-8fca-a36e6125a16d" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:53244 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:15:09.241Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 31 30 "10.244.1.2" "Python-urllib/3.11" "ad6d3634-3877-410d-b4a8-318ee3be12bd" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:60348 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:15:09.372Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "a1a1d620-8d73-4cc2-917c-c7de78b67e45" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:53258 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:15:09.336Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 38 37 "10.244.1.2" "Python-urllib/3.11" "faba8114-0e19-4689-bcdb-c325d086b2d8" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:60342 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:15:09.378Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "cabd2c98-6081-4505-9ed1-caa93f744d6a" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:53262 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:15:09.377Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 3 3 "10.244.1.2" "Python-urllib/3.11" "b772a2e0-349f-4bdf-b4ad-4f57f2325b7d" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:60348 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:14.237Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "c8eb110f-df39-4b12-be2b-18f1ac5cd77c" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:34566 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:14.235Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "640b9b25-7b52-42b0-b412-7820dbae22ad" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:52294 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:17.265Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "d65b804a-8488-49d2-a8de-da32791da26f" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:34582 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:17.263Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "1edcc4dd-fb72-46e6-9a6f-5f25ff742e1d" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:52306 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:18.274Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "63f7b307-09bf-4025-a0a4-4c33fd4491c0" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:54522 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:18.272Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "9dca056d-dc27-49bf-805a-e239484729ea" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:52294 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:21.299Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 3 3 "-" "Python-urllib/3.11" "6a2a7f64-621b-4afc-8a61-ef7bcaecd2f7" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:53238 10.96.173.144:8000 10.244.1.6:54526 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:21.298Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "6d10f94b-8775-422c-a221-2d41be985243" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:52294 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:23.320Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "a71f8f76-2579-4fd5-9a2f-3f40a0023666" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:53238 10.96.173.144:8000 10.244.1.6:54530 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:23.318Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 6 5 "10.244.1.2" "Python-urllib/3.11" "3ff89384-0265-4f48-87ea-aca504ce28d9" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:52294 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:25.337Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 3 3 "-" "Python-urllib/3.11" "aa77f601-9dfb-49a3-b592-ccb2efd0698a" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:54534 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:25.335Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 6 5 "10.244.1.2" "Python-urllib/3.11" "d87e2ca2-1169-4862-afee-c15e4ac93f88" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:52294 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:26.346Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "666e65fd-972a-42cb-81e7-a62cf464d1e6" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:54544 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:26.344Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "d873fbdb-19fc-46d0-8647-f5b08e762490" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:47516 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:29.372Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "61a82b86-dad5-4c84-9887-7213c7eef22e" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:53238 10.96.173.144:8000 10.244.1.6:39808 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:29.370Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "a5c050fe-e3c7-4fe7-a915-71bb90b07e2f" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:47516 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:31.389Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "915e2336-2e44-4057-a48c-f75d30384f92" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:39824 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:31.387Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "53202fc2-e276-4f56-a199-e87b69952778" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:46412 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:33.406Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "22b3cf7f-9211-40d3-a4e2-fafde234c5f3" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:53238 10.96.173.144:8000 10.244.1.6:39838 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:33.404Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "232f4436-adc6-4643-a6bf-249281236e01" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:46412 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:34.415Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "e5a3b45c-a6c0-411b-a916-6e4706696fb0" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:53238 10.96.173.144:8000 10.244.1.6:39840 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:34.413Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 6 5 "10.244.1.2" "Python-urllib/3.11" "ef7535c8-d923-49ac-a8e9-ebeb55a98533" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:46418 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:37.441Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "fbf428ff-c3f8-493b-adee-8f4768a58ba1" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:39854 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:37.439Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "10ab0fce-00d4-4001-aa31-59ed4cf63b91" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:46418 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:38.450Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "87007457-4a77-49ce-aea1-42c81f8b65e1" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:51432 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:38.448Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "7ff3314b-0bb8-4d75-b404-7dc0a1624175" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:40492 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:41.477Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 3 2 "-" "Python-urllib/3.11" "dce00277-14ba-464b-a701-735e9228d198" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:51442 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:41.475Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 6 5 "10.244.1.2" "Python-urllib/3.11" "06f76a9f-43a2-4bbc-83a8-a7f1dd3d4ea4" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:46418 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:43.494Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "47333ad9-9366-4854-b60a-92292eee1d23" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:53238 10.96.173.144:8000 10.244.1.6:51456 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:17:43.493Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "ac085c3d-56e6-47ee-b52f-ba2d08930e4d" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:46418 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:18:10.642Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "2cab52d3-7233-4a80-b46b-71ed841028df" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:37090 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:18:10.640Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 4 "10.244.1.2" "Python-urllib/3.11" "8466aed9-5727-4aad-8a2c-33ea2c0c410e" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:43112 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:18:10.654Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "f4e617da-3bb1-4f8c-85df-ad6dad6d5d75" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:37106 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:18:10.653Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 3 3 "10.244.1.2" "Python-urllib/3.11" "606e8aa9-de08-47d8-867f-52cb9e7c6a95" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:43112 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:18:10.666Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "1bfb4167-a6f0-4263-b155-b3983b32fcee" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:53238 10.96.173.144:8000 10.244.1.6:37116 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:18:10.665Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 3 3 "10.244.1.2" "Python-urllib/3.11" "e1f9d947-1e2c-45f9-af68-d0dafd563d60" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:43122 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:18:10.672Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "b4f6672f-1ed4-468e-9a52-7ee6ecf663a0" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:37132 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:18:10.671Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 3 3 "10.244.1.2" "Python-urllib/3.11" "f5d1f4a9-7293-4f3b-9142-28f424a000f9" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:43112 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:18:10.687Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "bd914e40-04fd-429a-9ba2-f6e2903d8899" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.1.6:51204 10.96.173.144:8000 10.244.1.6:37136 - default
+[pod/estadisticas-6858567894-qqmb6/istio-proxy] [2026-12-09T17:18:10.686Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 3 3 "10.244.1.2" "Python-urllib/3.11" "25b55b8a-ac51-4958-b7f7-cd2c09dd7fcc" "127.0.0.1:50739" "10.244.1.6:8001" inbound|8001|| 127.0.0.6:43122 10.244.1.6:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     Started server process [1]
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     Waiting for application startup.
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     Application startup complete.
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:41689 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:52950 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:52966 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:60519 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:59604 - "GET /stats HTTP/1.1" 503 Service Unavailable
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:59604 - "GET /stats HTTP/1.1" 503 Service Unavailable
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:45924 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:43319 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:40685 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:38369 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:54213 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:42665 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:52987 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:41663 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:58941 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:56237 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:60342 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:60348 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:60348 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:36801 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:60342 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:60348 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:50597 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:35487 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:54045 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:51227 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:52269 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:59413 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:42721 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:45211 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:56539 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:54119 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:39453 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:56907 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:47507 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:51929 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:57209 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:57791 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:39527 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:32793 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:40199 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:52294 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:52306 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:52294 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:56571 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:52294 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:52294 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:52294 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:47516 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:36581 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:47516 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:46412 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:49197 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:46412 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:46418 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:46418 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:40492 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:56493 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:46418 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:46418 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:44781 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:42669 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:58949 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:34993 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:43112 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:43112 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:43122 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:43112 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:43122 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:42871 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:43821 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/estadisticas] INFO:     127.0.0.6:54809 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/istio-init] ISTIO_OUTBOUND_PORTS=
+[pod/estadisticas-6858567894-jpb82/istio-init] ISTIO_LOCAL_EXCLUDE_PORTS=
+[pod/estadisticas-6858567894-jpb82/istio-init] ISTIO_EXCLUDE_INTERFACES=
+[pod/estadisticas-6858567894-jpb82/istio-init] ISTIO_SERVICE_CIDR=
+[pod/estadisticas-6858567894-jpb82/istio-init] ISTIO_SERVICE_EXCLUDE_CIDR=
+[pod/estadisticas-6858567894-jpb82/istio-init] ISTIO_META_DNS_CAPTURE=
+[pod/estadisticas-6858567894-jpb82/istio-init] INVALID_DROP=
+[pod/estadisticas-6858567894-jpb82/istio-init] 
+[pod/estadisticas-6858567894-jpb82/istio-init] 2026-12-09T17:13:35.008889Z	info	Istio config:
+[pod/estadisticas-6858567894-jpb82/istio-init] PROXY_PORT=15001
+[pod/estadisticas-6858567894-jpb82/istio-init] PROXY_INBOUND_CAPTURE_PORT=15006
+[pod/estadisticas-6858567894-jpb82/istio-init] PROXY_TUNNEL_PORT=15008
+[pod/estadisticas-6858567894-jpb82/istio-init] PROXY_UID=1337
+[pod/estadisticas-6858567894-jpb82/istio-init] PROXY_GID=1337
+[pod/estadisticas-6858567894-jpb82/istio-init] INBOUND_INTERCEPTION_MODE=REDIRECT
+[pod/estadisticas-6858567894-jpb82/istio-init] INBOUND_TPROXY_MARK=1337
+[pod/estadisticas-6858567894-jpb82/istio-init] INBOUND_TPROXY_ROUTE_TABLE=133
+[pod/estadisticas-6858567894-jpb82/istio-init] INBOUND_PORTS_INCLUDE=*
+[pod/estadisticas-6858567894-jpb82/istio-init] INBOUND_PORTS_EXCLUDE=15090,15021,15020
+[pod/estadisticas-6858567894-jpb82/istio-init] OUTBOUND_OWNER_GROUPS_INCLUDE=*
+[pod/estadisticas-6858567894-jpb82/istio-init] OUTBOUND_OWNER_GROUPS_EXCLUDE=
+[pod/estadisticas-6858567894-jpb82/istio-init] OUTBOUND_IP_RANGES_INCLUDE=*
+[pod/estadisticas-6858567894-jpb82/istio-init] OUTBOUND_IP_RANGES_EXCLUDE=
+[pod/estadisticas-6858567894-jpb82/istio-init] OUTBOUND_PORTS_INCLUDE=
+[pod/estadisticas-6858567894-jpb82/istio-init] OUTBOUND_PORTS_EXCLUDE=
+[pod/estadisticas-6858567894-jpb82/istio-init] KUBE_VIRT_INTERFACES=
+[pod/estadisticas-6858567894-jpb82/istio-init] ENABLE_INBOUND_IPV6=false
+[pod/estadisticas-6858567894-jpb82/istio-init] DUAL_STACK=false
+[pod/estadisticas-6858567894-jpb82/istio-init] DNS_CAPTURE=false
+[pod/estadisticas-6858567894-jpb82/istio-init] DROP_INVALID=false
+[pod/estadisticas-6858567894-jpb82/istio-init] CAPTURE_ALL_DNS=false
+[pod/estadisticas-6858567894-jpb82/istio-init] DNS_SERVERS=[],[]
+[pod/estadisticas-6858567894-jpb82/istio-init] NETWORK_NAMESPACE=
+[pod/estadisticas-6858567894-jpb82/istio-init] CNI_MODE=false
+[pod/estadisticas-6858567894-jpb82/istio-init] EXCLUDE_INTERFACES=
+[pod/estadisticas-6858567894-jpb82/istio-init] RECONCILE=false
+[pod/estadisticas-6858567894-jpb82/istio-init] CLEANUP_ONLY=false
+[pod/estadisticas-6858567894-jpb82/istio-init] FORCE_APPLY=false
+[pod/estadisticas-6858567894-jpb82/istio-init] NATIVE_NFTABLES=false
+[pod/estadisticas-6858567894-jpb82/istio-init] FORCE_IPTABLES_BINARY=
+[pod/estadisticas-6858567894-jpb82/istio-init] 
+[pod/estadisticas-6858567894-jpb82/istio-init] 2026-12-09T17:13:35.010507Z	info	Clean-state detected, new iptables are needed
+[pod/estadisticas-6858567894-jpb82/istio-init] 2026-12-09T17:13:35.010514Z	info	Applying iptables chains and rules
+[pod/estadisticas-6858567894-jpb82/istio-init] 2026-12-09T17:13:35.010530Z	info	Running iptables restore with: iptables-nft-restore and the following input:
+[pod/estadisticas-6858567894-jpb82/istio-init] * nat
+[pod/estadisticas-6858567894-jpb82/istio-init] -N ISTIO_INBOUND
+[pod/estadisticas-6858567894-jpb82/istio-init] -N ISTIO_REDIRECT
+[pod/estadisticas-6858567894-jpb82/istio-init] -N ISTIO_IN_REDIRECT
+[pod/estadisticas-6858567894-jpb82/istio-init] -N ISTIO_OUTPUT
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_INBOUND -p tcp --dport 15008 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_REDIRECT -p tcp -j REDIRECT --to-ports 15001
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_IN_REDIRECT -p tcp -j REDIRECT --to-ports 15006
+[pod/estadisticas-6858567894-jpb82/istio-init] -A PREROUTING -p tcp -j ISTIO_INBOUND
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_INBOUND -p tcp --dport 15090 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_INBOUND -p tcp --dport 15021 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_INBOUND -p tcp --dport 15020 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_INBOUND -p tcp -j ISTIO_IN_REDIRECT
+[pod/estadisticas-6858567894-jpb82/istio-init] -A OUTPUT -j ISTIO_OUTPUT
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_OUTPUT -o lo -s 127.0.0.6/32 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_OUTPUT -o lo ! -d 127.0.0.1/32 -p tcp ! --dport 15008 -m owner --uid-owner 1337 -j ISTIO_IN_REDIRECT
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_OUTPUT -o lo -m owner ! --uid-owner 1337 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_OUTPUT -m owner --uid-owner 1337 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_OUTPUT -o lo ! -d 127.0.0.1/32 -p tcp ! --dport 15008 -m owner --gid-owner 1337 -j ISTIO_IN_REDIRECT
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_OUTPUT -o lo -m owner ! --gid-owner 1337 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_OUTPUT -m owner --gid-owner 1337 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_OUTPUT -d 127.0.0.1/32 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_OUTPUT -j ISTIO_REDIRECT
+[pod/estadisticas-6858567894-jpb82/istio-init] COMMIT
+[pod/estadisticas-6858567894-jpb82/istio-init] 2026-12-09T17:13:35.012931Z	info	Final iptables state (IPv4):
+[pod/estadisticas-6858567894-jpb82/istio-init] # Generated by iptables-nft-save v1.8.10 (nf_tables) on Wed Dec  9 17:13:35 2026
+[pod/estadisticas-6858567894-jpb82/istio-init] *nat
+[pod/estadisticas-6858567894-jpb82/istio-init] :PREROUTING ACCEPT [0:0]
+[pod/estadisticas-6858567894-jpb82/istio-init] :INPUT ACCEPT [0:0]
+[pod/estadisticas-6858567894-jpb82/istio-init] :OUTPUT ACCEPT [0:0]
+[pod/estadisticas-6858567894-jpb82/istio-init] :POSTROUTING ACCEPT [0:0]
+[pod/estadisticas-6858567894-jpb82/istio-init] :ISTIO_INBOUND - [0:0]
+[pod/estadisticas-6858567894-jpb82/istio-init] :ISTIO_IN_REDIRECT - [0:0]
+[pod/estadisticas-6858567894-jpb82/istio-init] :ISTIO_OUTPUT - [0:0]
+[pod/estadisticas-6858567894-jpb82/istio-init] :ISTIO_REDIRECT - [0:0]
+[pod/estadisticas-6858567894-jpb82/istio-init] -A PREROUTING -p tcp -j ISTIO_INBOUND
+[pod/estadisticas-6858567894-jpb82/istio-init] -A OUTPUT -j ISTIO_OUTPUT
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_INBOUND -p tcp -m tcp --dport 15008 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_INBOUND -p tcp -m tcp --dport 15090 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_INBOUND -p tcp -m tcp --dport 15021 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_INBOUND -p tcp -m tcp --dport 15020 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_INBOUND -p tcp -j ISTIO_IN_REDIRECT
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_IN_REDIRECT -p tcp -j REDIRECT --to-ports 15006
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_OUTPUT -s 127.0.0.6/32 -o lo -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_OUTPUT ! -d 127.0.0.1/32 -o lo -p tcp -m tcp ! --dport 15008 -m owner --uid-owner 1337 -j ISTIO_IN_REDIRECT
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_OUTPUT -o lo -m owner ! --uid-owner 1337 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_OUTPUT -m owner --uid-owner 1337 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_OUTPUT ! -d 127.0.0.1/32 -o lo -p tcp -m tcp ! --dport 15008 -m owner --gid-owner 1337 -j ISTIO_IN_REDIRECT
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_OUTPUT -o lo -m owner ! --gid-owner 1337 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_OUTPUT -m owner --gid-owner 1337 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_OUTPUT -d 127.0.0.1/32 -j RETURN
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_OUTPUT -j ISTIO_REDIRECT
+[pod/estadisticas-6858567894-jpb82/istio-init] -A ISTIO_REDIRECT -p tcp -j REDIRECT --to-ports 15001
+[pod/estadisticas-6858567894-jpb82/istio-init] COMMIT
+[pod/estadisticas-6858567894-jpb82/istio-init] # Completed on Wed Dec  9 17:13:35 2026
+[pod/estadisticas-6858567894-jpb82/istio-init] 
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.503085Z	info	FLAG: --stsPort="0"
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.503086Z	info	FLAG: --templateFile=""
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.503087Z	info	FLAG: --tokenManagerPlugin=""
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.503089Z	info	FLAG: --vklog="0"
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.503091Z	info	Version 1.32.1-bb2b5b93fe0eb525c307b4f62fa98a01bc4dfd39-Clean
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.503209Z	info	Proxy role	ips=[10.244.2.4] type=sidecar id=estadisticas-6858567894-jpb82.examen domain=examen.svc.cluster.local
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.503239Z	info	Apply proxy config from env {}
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.504026Z	info	cpu limit detected as 2, setting concurrency
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.504175Z	info	Effective config: binaryPath: /usr/local/bin/envoy
+[pod/estadisticas-6858567894-jpb82/istio-proxy] concurrency: 2
+[pod/estadisticas-6858567894-jpb82/istio-proxy] configPath: ./etc/istio/proxy
+[pod/estadisticas-6858567894-jpb82/istio-proxy] controlPlaneAuthPolicy: MUTUAL_TLS
+[pod/estadisticas-6858567894-jpb82/istio-proxy] discoveryAddress: istiod.istio-system.svc:15012
+[pod/estadisticas-6858567894-jpb82/istio-proxy] drainDuration: 45s
+[pod/estadisticas-6858567894-jpb82/istio-proxy] proxyAdminPort: 15000
+[pod/estadisticas-6858567894-jpb82/istio-proxy] serviceCluster: istio-proxy
+[pod/estadisticas-6858567894-jpb82/istio-proxy] statNameLength: 189
+[pod/estadisticas-6858567894-jpb82/istio-proxy] statusPort: 15020
+[pod/estadisticas-6858567894-jpb82/istio-proxy] terminationDrainDuration: 5s
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.504181Z	info	JWT policy is third-party-jwt
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.504183Z	info	using credential fetcher of JWT type in cluster.local trust domain
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.606400Z	info	Starting default Istio SDS Server
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.606415Z	info	CA Endpoint istiod.istio-system.svc:15012, provider Citadel
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.606399Z	info	Opening status port 15020
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.606907Z	info	Using CA istiod.istio-system.svc:15012 cert with certs: var/run/secrets/istio/root-cert.pem
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.607406Z	info	xdsproxy	Initializing with upstream address "istiod.istio-system.svc:15012" and cluster "Kubernetes"
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.607869Z	info	sds	Starting SDS grpc server
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.607887Z	info	sds	Starting SDS server for workload certificates, will listen on "var/run/secrets/workload-spiffe-uds/socket"
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.609044Z	info	Pilot SAN: [istiod.istio-system.svc]
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.610214Z	info	Starting proxy agent
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.610283Z	info	Envoy command: [-c etc/istio/proxy/envoy-rev.json --drain-time-s 45 --drain-strategy immediate --local-address-ip-version v4 --file-flush-interval-msec 1000 --disable-hot-restart --allow-unknown-static-fields -l warning --component-log-level misc:error --skip-deprecated-logs --concurrency 2]
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.663865Z	info	xdsproxy	connected to delta upstream XDS server: istiod.istio-system.svc:15012	id=1
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.679977Z	info	ads	ADS: new connection for node:1
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.680108Z	info	ads	ADS: new connection for node:2
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.680875Z	info	cache	generated new workload certificate	resourceName=default latency=72.838483ms ttl=23h59m59.319127346s
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.680899Z	info	cache	Root cert has changed, start rotating root cert
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.680931Z	info	cache	returned workload trust anchor from cache	ttl=23h59m59.31906963s
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.680957Z	info	cache	returned workload certificate from cache	ttl=23h59m59.319044224s
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.681006Z	info	cache	returned workload trust anchor from cache	ttl=23h59m59.318996467s
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:35.681255Z	info	cache	returned workload trust anchor from cache	ttl=23h59m59.318745391s
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:36.399019Z	info	Readiness succeeded in 898.64558ms
+[pod/estadisticas-6858567894-jpb82/istio-proxy] 2026-12-09T17:13:36.399258Z	info	Envoy proxy is ready
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:13:52.607Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 245 5 5 "-" "Python-urllib/3.11" "1b77a876-11cf-4d16-850d-fac46acd8b2f" "usuarios:8000" "10.244.1.8:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:57848 10.96.173.144:8000 10.244.2.4:58082 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:13:52.598Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 88 17 17 "10.244.1.2" "Python-urllib/3.11" "1424319b-6b99-4a16-a0d1-a62028a5fa2c" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:58664 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:14:07.429Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 503 UH no_healthy_upstream - "-" 0 19 0 - "-" "Python-urllib/3.11" "5b23513d-c664-4e59-8f68-19a9dcd63a5b" "usuarios:8000" "-" outbound|8000||usuarios.examen.svc.cluster.local - 10.96.173.144:8000 10.244.2.4:49692 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:14:07.427Z] "GET /stats HTTP/1.1" 503 - via_upstream - "-" 0 72 4 4 "10.244.1.2" "Python-urllib/3.11" "0b83baac-7a31-4a0d-aa28-5f2e55c22710" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:49872 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:14:08.498Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 245 10 10 "-" "Python-urllib/3.11" "a73fe384-36b3-43bb-bb0c-6e88ae1af624" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:54524 10.96.173.144:8000 10.244.2.4:45588 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:14:08.496Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 72 14 14 "10.244.1.2" "Python-urllib/3.11" "76fb0d36-ac38-48b6-9d5c-c83384e74ffb" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:57766 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:15:09.122Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 3 3 "-" "Python-urllib/3.11" "c525b37e-54d8-4b36-bf25-712fe91b1f2b" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:54524 10.96.173.144:8000 10.244.2.4:56786 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:15:09.072Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 54 54 "10.244.1.2" "Python-urllib/3.11" "b305b91e-7726-422a-b79d-4f6d2084f2f1" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:58190 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:15:09.185Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "ec64629e-bf9f-493b-b133-764dc6231a23" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:53122 10.96.173.144:8000 10.244.2.4:56796 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:15:09.184Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 37 37 "10.244.1.2" "Python-urllib/3.11" "43af0708-f1fe-47a2-bc1c-609e7e6f9b4f" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:58190 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:15:09.226Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "cacac239-116d-477f-967c-2daea4fbb202" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:54524 10.96.173.144:8000 10.244.2.4:56800 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:15:09.224Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 3 3 "10.244.1.2" "Python-urllib/3.11" "a491303a-78ec-4432-8388-6493bf2e63b8" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:58206 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:15:09.323Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "fee5bd2b-9670-48d1-8d5e-dc496d0838a7" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:54524 10.96.173.144:8000 10.244.2.4:56810 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:15:09.275Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 52 51 "10.244.1.2" "Python-urllib/3.11" "3ac71804-28f5-42ed-80fc-1a1815bb68a3" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:58206 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:15:09.383Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "c4a0ec90-f7b8-4298-aca7-6dc2b77759a3" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:53122 10.96.173.144:8000 10.244.2.4:56822 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:15:09.382Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 3 3 "10.244.1.2" "Python-urllib/3.11" "965b27df-e403-490e-afb8-214a47cacdba" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:58206 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:15.246Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 3 3 "-" "Python-urllib/3.11" "73bf26c5-5213-478c-bc51-13c545f96993" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:54524 10.96.173.144:8000 10.244.2.4:48392 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:15.244Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 6 6 "10.244.1.2" "Python-urllib/3.11" "ebedae98-ccc3-4639-84b1-5768647a3503" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:53904 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:16.256Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "374292a2-6edb-4c82-a63e-5d3d467c64f9" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:54524 10.96.173.144:8000 10.244.2.4:48396 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:16.254Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "d4aee8ba-1903-4aa0-bd8a-2f4ec0462fa5" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:53918 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:19.282Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 3 2 "-" "Python-urllib/3.11" "2e34e3a3-d1bf-4e77-be61-26e80d99e907" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:54524 10.96.173.144:8000 10.244.2.4:36028 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:19.281Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "9bc26c67-5eda-4e52-8fdf-6473bde31ead" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:53904 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:20.291Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "254a2cf0-290e-447f-a143-1d32dcefc17f" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:54524 10.96.173.144:8000 10.244.2.4:36038 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:20.289Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "13ebd376-ca97-4fc8-9b3c-ff5072bb17e2" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:53918 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:22.309Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 5 5 "-" "Python-urllib/3.11" "81c71ad6-01e6-4081-b90b-e3db2ed828f9" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:54524 10.96.173.144:8000 10.244.2.4:36042 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:22.307Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 8 7 "10.244.1.2" "Python-urllib/3.11" "f9264033-6185-42d8-bbb1-dbd81f2a4451" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:53918 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:24.329Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "d308a449-6541-4719-be44-723c38a826c7" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:54524 10.96.173.144:8000 10.244.2.4:36046 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:24.327Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 4 "10.244.1.2" "Python-urllib/3.11" "ebbbc2d0-87b5-4b25-8da9-56284b729cab" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:53918 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:27.355Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "7d168bd8-8062-4d91-b080-42bbb26f54b0" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:53122 10.96.173.144:8000 10.244.2.4:36050 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:27.353Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "e87e5060-4e75-4d42-ab10-5182ffbae21e" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:40290 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:28.363Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "d33a6362-b454-41e8-95c6-b24a531a8f39" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:53122 10.96.173.144:8000 10.244.2.4:45252 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:28.362Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "f2b58ba7-bc86-4946-adda-a1deece66ff1" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:53918 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:30.381Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "cd2b5624-0b2c-47df-8756-4d4ba8cbc558" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:53122 10.96.173.144:8000 10.244.2.4:45254 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:30.379Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "f7805f9a-51a2-43c7-93cc-e1e37f45d492" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:40290 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:32.397Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "31960cc5-3ae3-437f-a583-316e716c19a7" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:54524 10.96.173.144:8000 10.244.2.4:45260 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:32.396Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "69dec4d7-e4d8-4b84-9a04-8b5f266d7d1c" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:53918 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:35.423Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "9feea277-d002-41fd-90b3-82cc2aa245d0" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:53122 10.96.173.144:8000 10.244.2.4:45270 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:35.422Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "ad6bb7af-0191-476c-a75f-1238e513c24d" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:53918 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:36.432Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "10bc6009-6a60-4d60-a9f1-d296a74512f3" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:53122 10.96.173.144:8000 10.244.2.4:45280 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:36.430Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "f0f149a0-f698-476a-8a23-3f34fa55a21e" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:58712 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:39.459Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 3 2 "-" "Python-urllib/3.11" "f6ec3c16-6997-45ab-9866-b88e189d6881" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:53122 10.96.173.144:8000 10.244.2.4:59962 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:39.457Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "68614b33-2766-42f4-a7ec-4ae7b3844407" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:58712 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:40.468Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "6335413e-14cd-4001-881b-9ea6671037ff" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:54524 10.96.173.144:8000 10.244.2.4:59978 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:40.466Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "d4f123d4-892b-4d28-828e-b7cc76b8eec4" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:39634 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:42.485Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 3 2 "-" "Python-urllib/3.11" "9eb46f65-0f92-4422-954d-e5ac044e9a05" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:53122 10.96.173.144:8000 10.244.2.4:59992 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:17:42.484Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 5 5 "10.244.1.2" "Python-urllib/3.11" "9b44f56b-cca3-4bc8-99dd-ad7f64ab236e" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:58712 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:18:10.633Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "4a55b878-d853-4d7d-a547-16224688a0cf" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:53122 10.96.173.144:8000 10.244.2.4:58652 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:18:10.631Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 6 5 "10.244.1.2" "Python-urllib/3.11" "8eb29b9a-dce0-4319-a575-efd8415ece69" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:47432 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:18:10.648Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 1 "-" "Python-urllib/3.11" "f105e4b5-7931-4116-9579-5ab0c3f68757" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:53122 10.96.173.144:8000 10.244.2.4:58666 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:18:10.647Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 4 3 "10.244.1.2" "Python-urllib/3.11" "37c26316-99e7-47cb-b4ce-7bf115f2fbdf" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:47432 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:18:10.660Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "89f16bcc-7b74-43d2-901c-3f941c585c2e" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:53122 10.96.173.144:8000 10.244.2.4:58676 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:18:10.659Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 3 3 "10.244.1.2" "Python-urllib/3.11" "264af3b8-bde7-4b1e-a8c3-b24501ca3ec6" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:47432 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:18:10.677Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "f9066a7b-9fd0-435b-9afa-509745e1bcdc" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:53122 10.96.173.144:8000 10.244.2.4:58692 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:18:10.676Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 3 3 "10.244.1.2" "Python-urllib/3.11" "46a6e9c3-79ea-414c-be0b-1ca0d7a30797" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:47446 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:18:10.682Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "e94db511-9afb-44bd-9550-58d0380009bb" "usuarios:8000" "10.244.1.9:8000" outbound|8000||usuarios.examen.svc.cluster.local 10.244.2.4:53122 10.96.173.144:8000 10.244.2.4:58708 - default
+[pod/estadisticas-6858567894-jpb82/istio-proxy] [2026-12-09T17:18:10.681Z] "GET /stats HTTP/1.1" 200 - via_upstream - "-" 0 57 3 3 "10.244.1.2" "Python-urllib/3.11" "e9ce1e8e-e1c2-4128-ab9c-d2454af970ed" "127.0.0.1:50739" "10.244.2.4:8001" inbound|8001|| 127.0.0.6:47432 10.244.2.4:8001 10.244.1.2:0 outbound_.8001_._.estadisticas.examen.svc.cluster.local default
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     Started server process [1]
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     Waiting for application startup.
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     Application startup complete.
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:46223 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:58664 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:50309 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:49872 - "GET /stats HTTP/1.1" 503 Service Unavailable
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:57766 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:40223 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:48627 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:43981 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:57259 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:48937 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:38181 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:55497 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:55539 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:38541 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:58190 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:58190 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:58206 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:58206 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:58206 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:49091 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:54551 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:58191 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:37857 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:33139 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:48119 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:57243 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:40939 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:51721 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:60955 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:34795 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:60437 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:48497 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:58679 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:53185 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:37071 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:50453 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:55581 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:49799 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:45871 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:53904 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:53918 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:53904 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:47049 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:53918 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:53918 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:53918 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:40290 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:53918 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:40957 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:40290 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:53918 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:40823 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:53918 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:58712 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:54097 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:58712 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:39634 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:58712 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:36653 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:37931 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:43003 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:48369 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:47432 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:47432 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:47432 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:47446 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:47432 - "GET /stats HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:51261 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:34715 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-jpb82/estadisticas] INFO:     127.0.0.6:33173 - "GET /health HTTP/1.1" 200 OK
+[pod/estadisticas-6858567894-qqmb6/istio-init] ISTIO_OUTBOUND_PORTS=
+[pod/estadisticas-6858567894-qqmb6/istio-init] ISTIO_LOCAL_EXCLUDE_PORTS=
+[pod/estadisticas-6858567894-qqmb6/istio-init] ISTIO_EXCLUDE_INTERFACES=
+[pod/estadisticas-6858567894-qqmb6/istio-init] ISTIO_SERVICE_CIDR=
+[pod/estadisticas-6858567894-qqmb6/istio-init] ISTIO_SERVICE_EXCLUDE_CIDR=
+[pod/estadisticas-6858567894-qqmb6/istio-init] ISTIO_META_DNS_CAPTURE=
+[pod/estadisticas-6858567894-qqmb6/istio-init] INVALID_DROP=
+[pod/estadisticas-6858567894-qqmb6/istio-init] 
+[pod/estadisticas-6858567894-qqmb6/istio-init] 2026-12-09T17:13:33.539925Z	info	Istio config:
+[pod/estadisticas-6858567894-qqmb6/istio-init] PROXY_PORT=15001
+[pod/estadisticas-6858567894-qqmb6/istio-init] PROXY_INBOUND_CAPTURE_PORT=15006
+[pod/estadisticas-6858567894-qqmb6/istio-init] PROXY_TUNNEL_PORT=15008
+[pod/estadisticas-6858567894-qqmb6/istio-init] PROXY_UID=1337
+[pod/estadisticas-6858567894-qqmb6/istio-init] PROXY_GID=1337
+[pod/estadisticas-6858567894-qqmb6/istio-init] INBOUND_INTERCEPTION_MODE=REDIRECT
+[pod/estadisticas-6858567894-qqmb6/istio-init] INBOUND_TPROXY_MARK=1337
+[pod/estadisticas-6858567894-qqmb6/istio-init] INBOUND_TPROXY_ROUTE_TABLE=133
+[pod/estadisticas-6858567894-qqmb6/istio-init] INBOUND_PORTS_INCLUDE=*
+[pod/estadisticas-6858567894-qqmb6/istio-init] INBOUND_PORTS_EXCLUDE=15090,15021,15020
+[pod/estadisticas-6858567894-qqmb6/istio-init] OUTBOUND_OWNER_GROUPS_INCLUDE=*
+[pod/estadisticas-6858567894-qqmb6/istio-init] OUTBOUND_OWNER_GROUPS_EXCLUDE=
+[pod/estadisticas-6858567894-qqmb6/istio-init] OUTBOUND_IP_RANGES_INCLUDE=*
+[pod/estadisticas-6858567894-qqmb6/istio-init] OUTBOUND_IP_RANGES_EXCLUDE=
+[pod/estadisticas-6858567894-qqmb6/istio-init] OUTBOUND_PORTS_INCLUDE=
+[pod/estadisticas-6858567894-qqmb6/istio-init] OUTBOUND_PORTS_EXCLUDE=
+[pod/estadisticas-6858567894-qqmb6/istio-init] KUBE_VIRT_INTERFACES=
+[pod/estadisticas-6858567894-qqmb6/istio-init] ENABLE_INBOUND_IPV6=false
+[pod/estadisticas-6858567894-qqmb6/istio-init] DUAL_STACK=false
+[pod/estadisticas-6858567894-qqmb6/istio-init] DNS_CAPTURE=false
+[pod/estadisticas-6858567894-qqmb6/istio-init] DROP_INVALID=false
+[pod/estadisticas-6858567894-qqmb6/istio-init] CAPTURE_ALL_DNS=false
+[pod/estadisticas-6858567894-qqmb6/istio-init] DNS_SERVERS=[],[]
+[pod/estadisticas-6858567894-qqmb6/istio-init] NETWORK_NAMESPACE=
+[pod/estadisticas-6858567894-qqmb6/istio-init] CNI_MODE=false
+[pod/estadisticas-6858567894-qqmb6/istio-init] EXCLUDE_INTERFACES=
+[pod/estadisticas-6858567894-qqmb6/istio-init] RECONCILE=false
+[pod/estadisticas-6858567894-qqmb6/istio-init] CLEANUP_ONLY=false
+[pod/estadisticas-6858567894-qqmb6/istio-init] FORCE_APPLY=false
+[pod/estadisticas-6858567894-qqmb6/istio-init] NATIVE_NFTABLES=false
+[pod/estadisticas-6858567894-qqmb6/istio-init] FORCE_IPTABLES_BINARY=
+[pod/estadisticas-6858567894-qqmb6/istio-init] 
+[pod/estadisticas-6858567894-qqmb6/istio-init] 2026-12-09T17:13:33.541995Z	info	Clean-state detected, new iptables are needed
+[pod/estadisticas-6858567894-qqmb6/istio-init] 2026-12-09T17:13:33.542550Z	info	Applying iptables chains and rules
+[pod/estadisticas-6858567894-qqmb6/istio-init] 2026-12-09T17:13:33.542574Z	info	Running iptables restore with: iptables-nft-restore and the following input:
+[pod/estadisticas-6858567894-qqmb6/istio-init] * nat
+[pod/estadisticas-6858567894-qqmb6/istio-init] -N ISTIO_INBOUND
+[pod/estadisticas-6858567894-qqmb6/istio-init] -N ISTIO_REDIRECT
+[pod/estadisticas-6858567894-qqmb6/istio-init] -N ISTIO_IN_REDIRECT
+[pod/estadisticas-6858567894-qqmb6/istio-init] -N ISTIO_OUTPUT
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_INBOUND -p tcp --dport 15008 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_REDIRECT -p tcp -j REDIRECT --to-ports 15001
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_IN_REDIRECT -p tcp -j REDIRECT --to-ports 15006
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A PREROUTING -p tcp -j ISTIO_INBOUND
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_INBOUND -p tcp --dport 15090 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_INBOUND -p tcp --dport 15021 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_INBOUND -p tcp --dport 15020 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_INBOUND -p tcp -j ISTIO_IN_REDIRECT
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A OUTPUT -j ISTIO_OUTPUT
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_OUTPUT -o lo -s 127.0.0.6/32 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_OUTPUT -o lo ! -d 127.0.0.1/32 -p tcp ! --dport 15008 -m owner --uid-owner 1337 -j ISTIO_IN_REDIRECT
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_OUTPUT -o lo -m owner ! --uid-owner 1337 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_OUTPUT -m owner --uid-owner 1337 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_OUTPUT -o lo ! -d 127.0.0.1/32 -p tcp ! --dport 15008 -m owner --gid-owner 1337 -j ISTIO_IN_REDIRECT
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_OUTPUT -o lo -m owner ! --gid-owner 1337 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_OUTPUT -m owner --gid-owner 1337 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_OUTPUT -d 127.0.0.1/32 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_OUTPUT -j ISTIO_REDIRECT
+[pod/estadisticas-6858567894-qqmb6/istio-init] COMMIT
+[pod/estadisticas-6858567894-qqmb6/istio-init] 2026-12-09T17:13:33.551029Z	info	Final iptables state (IPv4):
+[pod/estadisticas-6858567894-qqmb6/istio-init] # Generated by iptables-nft-save v1.8.10 (nf_tables) on Wed Dec  9 17:13:33 2026
+[pod/estadisticas-6858567894-qqmb6/istio-init] *nat
+[pod/estadisticas-6858567894-qqmb6/istio-init] :PREROUTING ACCEPT [0:0]
+[pod/estadisticas-6858567894-qqmb6/istio-init] :INPUT ACCEPT [0:0]
+[pod/estadisticas-6858567894-qqmb6/istio-init] :OUTPUT ACCEPT [0:0]
+[pod/estadisticas-6858567894-qqmb6/istio-init] :POSTROUTING ACCEPT [0:0]
+[pod/estadisticas-6858567894-qqmb6/istio-init] :ISTIO_INBOUND - [0:0]
+[pod/estadisticas-6858567894-qqmb6/istio-init] :ISTIO_IN_REDIRECT - [0:0]
+[pod/estadisticas-6858567894-qqmb6/istio-init] :ISTIO_OUTPUT - [0:0]
+[pod/estadisticas-6858567894-qqmb6/istio-init] :ISTIO_REDIRECT - [0:0]
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A PREROUTING -p tcp -j ISTIO_INBOUND
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A OUTPUT -j ISTIO_OUTPUT
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_INBOUND -p tcp -m tcp --dport 15008 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_INBOUND -p tcp -m tcp --dport 15090 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_INBOUND -p tcp -m tcp --dport 15021 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_INBOUND -p tcp -m tcp --dport 15020 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_INBOUND -p tcp -j ISTIO_IN_REDIRECT
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_IN_REDIRECT -p tcp -j REDIRECT --to-ports 15006
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_OUTPUT -s 127.0.0.6/32 -o lo -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_OUTPUT ! -d 127.0.0.1/32 -o lo -p tcp -m tcp ! --dport 15008 -m owner --uid-owner 1337 -j ISTIO_IN_REDIRECT
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_OUTPUT -o lo -m owner ! --uid-owner 1337 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_OUTPUT -m owner --uid-owner 1337 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_OUTPUT ! -d 127.0.0.1/32 -o lo -p tcp -m tcp ! --dport 15008 -m owner --gid-owner 1337 -j ISTIO_IN_REDIRECT
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_OUTPUT -o lo -m owner ! --gid-owner 1337 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_OUTPUT -m owner --gid-owner 1337 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_OUTPUT -d 127.0.0.1/32 -j RETURN
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_OUTPUT -j ISTIO_REDIRECT
+[pod/estadisticas-6858567894-qqmb6/istio-init] -A ISTIO_REDIRECT -p tcp -j REDIRECT --to-ports 15001
+[pod/estadisticas-6858567894-qqmb6/istio-init] COMMIT
+[pod/estadisticas-6858567894-qqmb6/istio-init] # Completed on Wed Dec  9 17:13:33 2026
+[pod/estadisticas-6858567894-qqmb6/istio-init] 

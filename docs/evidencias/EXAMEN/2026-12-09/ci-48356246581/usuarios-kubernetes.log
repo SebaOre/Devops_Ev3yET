@@ -1,0 +1,300 @@
+[pod/usuarios-654568c54c-xxp9g/istio-init] ISTIO_OUTBOUND_PORTS=
+[pod/usuarios-654568c54c-xxp9g/istio-init] ISTIO_LOCAL_EXCLUDE_PORTS=
+[pod/usuarios-654568c54c-xxp9g/istio-init] ISTIO_EXCLUDE_INTERFACES=
+[pod/usuarios-654568c54c-xxp9g/istio-init] ISTIO_SERVICE_CIDR=
+[pod/usuarios-654568c54c-xxp9g/istio-init] ISTIO_SERVICE_EXCLUDE_CIDR=
+[pod/usuarios-654568c54c-xxp9g/istio-init] ISTIO_META_DNS_CAPTURE=
+[pod/usuarios-654568c54c-xxp9g/istio-init] INVALID_DROP=
+[pod/usuarios-654568c54c-xxp9g/istio-init] 
+[pod/usuarios-654568c54c-xxp9g/istio-init] 2026-12-09T17:13:53.578830Z	info	Istio config:
+[pod/usuarios-654568c54c-xxp9g/istio-init] PROXY_PORT=15001
+[pod/usuarios-654568c54c-xxp9g/istio-init] PROXY_INBOUND_CAPTURE_PORT=15006
+[pod/usuarios-654568c54c-xxp9g/istio-init] PROXY_TUNNEL_PORT=15008
+[pod/usuarios-654568c54c-xxp9g/istio-init] PROXY_UID=1337
+[pod/usuarios-654568c54c-xxp9g/istio-init] PROXY_GID=1337
+[pod/usuarios-654568c54c-xxp9g/istio-init] INBOUND_INTERCEPTION_MODE=REDIRECT
+[pod/usuarios-654568c54c-xxp9g/istio-init] INBOUND_TPROXY_MARK=1337
+[pod/usuarios-654568c54c-xxp9g/istio-init] INBOUND_TPROXY_ROUTE_TABLE=133
+[pod/usuarios-654568c54c-xxp9g/istio-init] INBOUND_PORTS_INCLUDE=*
+[pod/usuarios-654568c54c-xxp9g/istio-init] INBOUND_PORTS_EXCLUDE=15090,15021,15020
+[pod/usuarios-654568c54c-xxp9g/istio-init] OUTBOUND_OWNER_GROUPS_INCLUDE=*
+[pod/usuarios-654568c54c-xxp9g/istio-init] OUTBOUND_OWNER_GROUPS_EXCLUDE=
+[pod/usuarios-654568c54c-xxp9g/istio-init] OUTBOUND_IP_RANGES_INCLUDE=*
+[pod/usuarios-654568c54c-xxp9g/istio-init] OUTBOUND_IP_RANGES_EXCLUDE=
+[pod/usuarios-654568c54c-xxp9g/istio-init] OUTBOUND_PORTS_INCLUDE=
+[pod/usuarios-654568c54c-xxp9g/istio-init] OUTBOUND_PORTS_EXCLUDE=
+[pod/usuarios-654568c54c-xxp9g/istio-init] KUBE_VIRT_INTERFACES=
+[pod/usuarios-654568c54c-xxp9g/istio-init] ENABLE_INBOUND_IPV6=false
+[pod/usuarios-654568c54c-xxp9g/istio-init] DUAL_STACK=false
+[pod/usuarios-654568c54c-xxp9g/istio-init] DNS_CAPTURE=false
+[pod/usuarios-654568c54c-xxp9g/istio-init] DROP_INVALID=false
+[pod/usuarios-654568c54c-xxp9g/istio-init] CAPTURE_ALL_DNS=false
+[pod/usuarios-654568c54c-xxp9g/istio-init] DNS_SERVERS=[],[]
+[pod/usuarios-654568c54c-xxp9g/istio-init] NETWORK_NAMESPACE=
+[pod/usuarios-654568c54c-xxp9g/istio-init] CNI_MODE=false
+[pod/usuarios-654568c54c-xxp9g/istio-init] EXCLUDE_INTERFACES=
+[pod/usuarios-654568c54c-xxp9g/istio-init] RECONCILE=false
+[pod/usuarios-654568c54c-xxp9g/istio-init] CLEANUP_ONLY=false
+[pod/usuarios-654568c54c-xxp9g/istio-init] FORCE_APPLY=false
+[pod/usuarios-654568c54c-xxp9g/istio-init] NATIVE_NFTABLES=false
+[pod/usuarios-654568c54c-xxp9g/istio-init] FORCE_IPTABLES_BINARY=
+[pod/usuarios-654568c54c-xxp9g/istio-init] 
+[pod/usuarios-654568c54c-xxp9g/istio-init] 2026-12-09T17:13:53.580383Z	info	Clean-state detected, new iptables are needed
+[pod/usuarios-654568c54c-xxp9g/istio-init] 2026-12-09T17:13:53.580390Z	info	Applying iptables chains and rules
+[pod/usuarios-654568c54c-xxp9g/istio-init] 2026-12-09T17:13:53.580411Z	info	Running iptables restore with: iptables-nft-restore and the following input:
+[pod/usuarios-654568c54c-xxp9g/istio-init] * nat
+[pod/usuarios-654568c54c-xxp9g/istio-init] -N ISTIO_INBOUND
+[pod/usuarios-654568c54c-xxp9g/istio-init] -N ISTIO_REDIRECT
+[pod/usuarios-654568c54c-xxp9g/istio-init] -N ISTIO_IN_REDIRECT
+[pod/usuarios-654568c54c-xxp9g/istio-init] -N ISTIO_OUTPUT
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_INBOUND -p tcp --dport 15008 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_REDIRECT -p tcp -j REDIRECT --to-ports 15001
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_IN_REDIRECT -p tcp -j REDIRECT --to-ports 15006
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A PREROUTING -p tcp -j ISTIO_INBOUND
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_INBOUND -p tcp --dport 15090 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_INBOUND -p tcp --dport 15021 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_INBOUND -p tcp --dport 15020 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_INBOUND -p tcp -j ISTIO_IN_REDIRECT
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A OUTPUT -j ISTIO_OUTPUT
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_OUTPUT -o lo -s 127.0.0.6/32 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_OUTPUT -o lo ! -d 127.0.0.1/32 -p tcp ! --dport 15008 -m owner --uid-owner 1337 -j ISTIO_IN_REDIRECT
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_OUTPUT -o lo -m owner ! --uid-owner 1337 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_OUTPUT -m owner --uid-owner 1337 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_OUTPUT -o lo ! -d 127.0.0.1/32 -p tcp ! --dport 15008 -m owner --gid-owner 1337 -j ISTIO_IN_REDIRECT
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_OUTPUT -o lo -m owner ! --gid-owner 1337 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_OUTPUT -m owner --gid-owner 1337 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_OUTPUT -d 127.0.0.1/32 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_OUTPUT -j ISTIO_REDIRECT
+[pod/usuarios-654568c54c-xxp9g/istio-init] COMMIT
+[pod/usuarios-654568c54c-xxp9g/istio-init] 2026-12-09T17:13:53.582606Z	info	Final iptables state (IPv4):
+[pod/usuarios-654568c54c-xxp9g/istio-init] # Generated by iptables-nft-save v1.8.10 (nf_tables) on Wed Dec  9 17:13:53 2026
+[pod/usuarios-654568c54c-xxp9g/istio-init] *nat
+[pod/usuarios-654568c54c-xxp9g/istio-init] :PREROUTING ACCEPT [0:0]
+[pod/usuarios-654568c54c-xxp9g/istio-init] :INPUT ACCEPT [0:0]
+[pod/usuarios-654568c54c-xxp9g/istio-init] :OUTPUT ACCEPT [0:0]
+[pod/usuarios-654568c54c-xxp9g/istio-init] :POSTROUTING ACCEPT [0:0]
+[pod/usuarios-654568c54c-xxp9g/istio-init] :ISTIO_INBOUND - [0:0]
+[pod/usuarios-654568c54c-xxp9g/istio-init] :ISTIO_IN_REDIRECT - [0:0]
+[pod/usuarios-654568c54c-xxp9g/istio-init] :ISTIO_OUTPUT - [0:0]
+[pod/usuarios-654568c54c-xxp9g/istio-init] :ISTIO_REDIRECT - [0:0]
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A PREROUTING -p tcp -j ISTIO_INBOUND
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A OUTPUT -j ISTIO_OUTPUT
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_INBOUND -p tcp -m tcp --dport 15008 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_INBOUND -p tcp -m tcp --dport 15090 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_INBOUND -p tcp -m tcp --dport 15021 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_INBOUND -p tcp -m tcp --dport 15020 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_INBOUND -p tcp -j ISTIO_IN_REDIRECT
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_IN_REDIRECT -p tcp -j REDIRECT --to-ports 15006
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_OUTPUT -s 127.0.0.6/32 -o lo -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_OUTPUT ! -d 127.0.0.1/32 -o lo -p tcp -m tcp ! --dport 15008 -m owner --uid-owner 1337 -j ISTIO_IN_REDIRECT
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_OUTPUT -o lo -m owner ! --uid-owner 1337 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_OUTPUT -m owner --uid-owner 1337 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_OUTPUT ! -d 127.0.0.1/32 -o lo -p tcp -m tcp ! --dport 15008 -m owner --gid-owner 1337 -j ISTIO_IN_REDIRECT
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_OUTPUT -o lo -m owner ! --gid-owner 1337 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_OUTPUT -m owner --gid-owner 1337 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_OUTPUT -d 127.0.0.1/32 -j RETURN
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_OUTPUT -j ISTIO_REDIRECT
+[pod/usuarios-654568c54c-xxp9g/istio-init] -A ISTIO_REDIRECT -p tcp -j REDIRECT --to-ports 15001
+[pod/usuarios-654568c54c-xxp9g/istio-init] COMMIT
+[pod/usuarios-654568c54c-xxp9g/istio-init] # Completed on Wed Dec  9 17:13:53 2026
+[pod/usuarios-654568c54c-xxp9g/istio-init] 
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.446390Z	info	FLAG: --vklog="0"
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.446392Z	info	Version 1.32.1-bb2b5b93fe0eb525c307b4f62fa98a01bc4dfd39-Clean
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.446530Z	info	Proxy role	ips=[10.244.1.9] type=sidecar id=usuarios-654568c54c-xxp9g.examen domain=examen.svc.cluster.local
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.446560Z	info	Apply proxy config from env {}
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.447312Z	info	cpu limit detected as 2, setting concurrency
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.447452Z	info	Effective config: binaryPath: /usr/local/bin/envoy
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] concurrency: 2
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] configPath: ./etc/istio/proxy
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] controlPlaneAuthPolicy: MUTUAL_TLS
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] discoveryAddress: istiod.istio-system.svc:15012
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] drainDuration: 45s
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] proxyAdminPort: 15000
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] serviceCluster: istio-proxy
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] statNameLength: 189
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] statusPort: 15020
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] terminationDrainDuration: 5s
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.447458Z	info	JWT policy is third-party-jwt
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.447459Z	info	using credential fetcher of JWT type in cluster.local trust domain
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.548526Z	info	Starting default Istio SDS Server
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.548540Z	info	CA Endpoint istiod.istio-system.svc:15012, provider Citadel
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.548526Z	info	Opening status port 15020
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.548550Z	info	Using CA istiod.istio-system.svc:15012 cert with certs: var/run/secrets/istio/root-cert.pem
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.549066Z	info	xdsproxy	Initializing with upstream address "istiod.istio-system.svc:15012" and cluster "Kubernetes"
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.549973Z	info	Pilot SAN: [istiod.istio-system.svc]
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.550491Z	info	Starting proxy agent
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.550523Z	info	Envoy command: [-c etc/istio/proxy/envoy-rev.json --drain-time-s 45 --drain-strategy immediate --local-address-ip-version v4 --file-flush-interval-msec 1000 --disable-hot-restart --allow-unknown-static-fields -l warning --component-log-level misc:error --skip-deprecated-logs --concurrency 2]
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.568831Z	info	sds	Starting SDS grpc server
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.568853Z	info	sds	Starting SDS server for workload certificates, will listen on "var/run/secrets/workload-spiffe-uds/socket"
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.587748Z	info	cache	generated new workload certificate	resourceName=default latency=38.513277ms ttl=23h59m59.412254409s
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.587876Z	info	cache	Root cert has changed, start rotating root cert
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.587989Z	info	cache	returned workload trust anchor from cache	ttl=23h59m59.412024741s
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.601389Z	info	xdsproxy	connected to delta upstream XDS server: istiod.istio-system.svc:15012	id=1
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.612883Z	info	ads	ADS: new connection for node:1
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.613000Z	info	ads	ADS: new connection for node:2
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.613046Z	info	cache	returned workload certificate from cache	ttl=23h59m59.386960119s
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:54.613133Z	info	cache	returned workload trust anchor from cache	ttl=23h59m59.386868365s
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:55.424312Z	info	Readiness succeeded in 980.280894ms
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] 2026-12-09T17:13:55.424483Z	info	Envoy proxy is ready
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:14:08.500Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 245 6 5 "-" "Python-urllib/3.11" "a73fe384-36b3-43bb-bb0c-6e88ae1af624" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:50694 10.244.1.9:8000 10.244.2.4:54524 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:14:08.514Z] "GET /users/ HTTP/1.1" 200 - via_upstream - "-" 0 245 2 2 "10.244.1.2" "Python-urllib/3.11" "640f2448-f36d-4ee9-8dbf-27cf5ef885ff" "127.0.0.1:50739" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:50694 10.244.1.9:8000 10.244.1.2:0 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:14:08.521Z] "DELETE /users/1 HTTP/1.1" 204 - via_upstream - "-" 0 0 4 3 "10.244.1.2" "Python-urllib/3.11" "28e75998-208b-4842-b907-4c994aecdc84" "127.0.0.1:50739" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:50694 10.244.1.9:8000 10.244.1.2:0 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:14:08.531Z] "DELETE /users/2 HTTP/1.1" 204 - via_upstream - "-" 0 0 2 2 "10.244.1.2" "Python-urllib/3.11" "55db4f12-baff-45c7-ab95-08cf4a47e655" "127.0.0.1:50739" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:50694 10.244.1.9:8000 10.244.1.2:0 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:14:08.540Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "ea31f21b-22f5-4f9a-8590-1bd65c76c8d2" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:50710 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:15:09.122Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "c525b37e-54d8-4b36-bf25-712fe91b1f2b" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:42306 10.244.1.9:8000 10.244.2.4:54524 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:15:09.143Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "a9bd39b5-ee41-46c7-b2aa-5ded721518a8" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:42306 10.244.1.9:8000 10.244.2.5:43808 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:15:09.155Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "7d2df1e7-1f08-4042-a794-8393b84b0c2e" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:42320 10.244.1.9:8000 10.244.2.5:43816 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:15:09.173Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "5ba9535f-5aa0-46b2-afb2-c2a84d96aaee" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:42320 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:15:09.179Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "ae0758d6-4943-43c3-8ff8-0f7d2ac5933c" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:42320 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:15:09.186Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "ec64629e-bf9f-493b-b133-764dc6231a23" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:42306 10.244.1.9:8000 10.244.2.4:53122 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:15:09.226Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "cacac239-116d-477f-967c-2daea4fbb202" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:42306 10.244.1.9:8000 10.244.2.4:54524 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:15:09.232Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "856edb07-0bf1-4f87-bc20-02809410bdc7" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:42306 10.244.1.9:8000 10.244.2.5:43808 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:15:09.237Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "b94b38c7-f44a-41bd-9b21-12954d721ad8" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:42306 10.244.1.9:8000 10.244.2.5:43808 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:15:09.243Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "ce3141c8-5fb7-449e-8fca-a36e6125a16d" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:42320 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:15:09.323Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "fee5bd2b-9670-48d1-8d5e-dc496d0838a7" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:42306 10.244.1.9:8000 10.244.2.4:54524 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:15:09.332Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "a2b5a450-62cf-45e1-9919-0aee4ad19dcb" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:42320 10.244.1.9:8000 10.244.2.5:43816 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:15:09.372Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "a1a1d620-8d73-4cc2-917c-c7de78b67e45" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:42320 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:15:09.378Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "cabd2c98-6081-4505-9ed1-caa93f744d6a" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:42320 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:15:09.383Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "c4a0ec90-f7b8-4298-aca7-6dc2b77759a3" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:42306 10.244.1.9:8000 10.244.2.4:53122 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:14.237Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "c8eb110f-df39-4b12-be2b-18f1ac5cd77c" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43344 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:15.246Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "73bf26c5-5213-478c-bc51-13c545f96993" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.2.4:54524 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:16.256Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 1 "-" "Python-urllib/3.11" "374292a2-6edb-4c82-a63e-5d3d467c64f9" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.2.4:54524 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:17.265Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "d65b804a-8488-49d2-a8de-da32791da26f" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43344 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:18.274Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "63f7b307-09bf-4025-a0a4-4c33fd4491c0" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43344 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:19.282Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "2e34e3a3-d1bf-4e77-be61-26e80d99e907" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.2.4:54524 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:20.291Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "254a2cf0-290e-447f-a143-1d32dcefc17f" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.2.4:54524 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:21.300Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 1 "-" "Python-urllib/3.11" "6a2a7f64-621b-4afc-8a61-ef7bcaecd2f7" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.1.6:53238 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:22.309Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 4 3 "-" "Python-urllib/3.11" "81c71ad6-01e6-4081-b90b-e3db2ed828f9" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.2.4:54524 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:23.320Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "a71f8f76-2579-4fd5-9a2f-3f40a0023666" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.1.6:53238 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:24.329Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 1 "-" "Python-urllib/3.11" "d308a449-6541-4719-be44-723c38a826c7" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.2.4:54524 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:25.337Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "aa77f601-9dfb-49a3-b592-ccb2efd0698a" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:56748 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:26.346Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "666e65fd-972a-42cb-81e7-a62cf464d1e6" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:56748 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:27.355Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "7d168bd8-8062-4d91-b080-42bbb26f54b0" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.2.4:53122 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:28.364Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "d33a6362-b454-41e8-95c6-b24a531a8f39" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.2.4:53122 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:29.372Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "61a82b86-dad5-4c84-9887-7213c7eef22e" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.1.6:53238 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:30.381Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 1 "-" "Python-urllib/3.11" "cd2b5624-0b2c-47df-8756-4d4ba8cbc558" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.2.4:53122 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:31.389Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 1 "-" "Python-urllib/3.11" "915e2336-2e44-4057-a48c-f75d30384f92" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:57062 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:32.398Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 1 "-" "Python-urllib/3.11" "31960cc5-3ae3-437f-a583-316e716c19a7" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.2.4:54524 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:33.406Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "22b3cf7f-9211-40d3-a4e2-fafde234c5f3" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.1.6:53238 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:34.415Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "e5a3b45c-a6c0-411b-a916-6e4706696fb0" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.1.6:53238 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:35.424Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "9feea277-d002-41fd-90b3-82cc2aa245d0" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.2.4:53122 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:36.433Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "10bc6009-6a60-4d60-a9f1-d296a74512f3" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.2.4:53122 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:37.441Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "fbf428ff-c3f8-493b-adee-8f4768a58ba1" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:57066 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:38.450Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "87007457-4a77-49ce-aea1-42c81f8b65e1" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:57066 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:39.459Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "f6ec3c16-6997-45ab-9866-b88e189d6881" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.2.4:53122 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:40.468Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "6335413e-14cd-4001-881b-9ea6671037ff" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.2.4:54524 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:41.477Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "dce00277-14ba-464b-a701-735e9228d198" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:57066 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:42.486Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "9eb46f65-0f92-4422-954d-e5ac044e9a05" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.2.4:53122 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:17:43.495Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "47333ad9-9366-4854-b60a-92292eee1d23" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:43346 10.244.1.9:8000 10.244.1.6:53238 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:18:10.633Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 2 2 "-" "Python-urllib/3.11" "4a55b878-d853-4d7d-a547-16224688a0cf" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:38132 10.244.1.9:8000 10.244.2.4:53122 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:18:10.642Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "2cab52d3-7233-4a80-b46b-71ed841028df" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:38138 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:18:10.649Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "f105e4b5-7931-4116-9579-5ab0c3f68757" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:38132 10.244.1.9:8000 10.244.2.4:53122 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:18:10.655Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "f4e617da-3bb1-4f8c-85df-ad6dad6d5d75" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:38138 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:18:10.660Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "89f16bcc-7b74-43d2-901c-3f941c585c2e" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:38132 10.244.1.9:8000 10.244.2.4:53122 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:18:10.666Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "1bfb4167-a6f0-4263-b155-b3983b32fcee" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:38132 10.244.1.9:8000 10.244.1.6:53238 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:18:10.672Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "b4f6672f-1ed4-468e-9a52-7ee6ecf663a0" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:38138 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:18:10.677Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "f9066a7b-9fd0-435b-9afa-509745e1bcdc" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:38132 10.244.1.9:8000 10.244.2.4:53122 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:18:10.682Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "e94db511-9afb-44bd-9550-58d0380009bb" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:38132 10.244.1.9:8000 10.244.2.4:53122 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/istio-proxy] [2026-12-09T17:18:10.688Z] "GET /users/?skip=0&limit=100 HTTP/1.1" 200 - via_upstream - "-" 0 2 1 1 "-" "Python-urllib/3.11" "bd914e40-04fd-429a-9ba2-f6e2903d8899" "usuarios:8000" "10.244.1.9:8000" inbound|8000|| 127.0.0.6:38138 10.244.1.9:8000 10.244.1.6:51204 outbound_.8000_._.usuarios.examen.svc.cluster.local default
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:57789 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:50694 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:50694 - "GET /users/ HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:50694 - "DELETE /users/1 HTTP/1.1" 204 No Content
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:50694 - "DELETE /users/2 HTTP/1.1" 204 No Content
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:50710 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:37477 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:41343 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:39739 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:41413 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:50677 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:47767 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:55111 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:55117 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:42306 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:42306 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:42320 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:42320 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:42320 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:42306 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:42306 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:42306 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:42306 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:42320 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:42306 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:42320 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:42320 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:42320 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:42306 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:57349 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:59815 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:37383 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:35855 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:53563 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:45177 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:48431 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:52735 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:37815 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:33947 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:33295 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43799 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:57897 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:44357 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43733 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:48329 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:51865 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:34869 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:35285 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43344 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43344 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:50375 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43344 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:56748 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:56748 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:32901 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:57062 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:55607 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43091 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:57066 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:57066 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:57066 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:43346 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:40259 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:38393 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:40009 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:55691 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:38132 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:38138 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:38132 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:38138 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:38132 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:38132 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:38138 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:38132 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:38132 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:38138 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:55827 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:38767 - "GET /health HTTP/1.1" 200 OK
+[pod/usuarios-654568c54c-xxp9g/usuarios] INFO:     127.0.0.6:51687 - "GET /health HTTP/1.1" 200 OK

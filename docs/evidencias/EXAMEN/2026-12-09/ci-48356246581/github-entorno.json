@@ -1,0 +1,30 @@
+{
+  "environment": "examen-produccion-simulada",
+  "protection_rules": [
+    {
+      "type": "required_reviewers",
+      "prevent_self_review": false,
+      "reviewers": [
+        {
+          "type": "User",
+          "login": "SebaOre"
+        }
+      ]
+    },
+    {
+      "type": "branch_policy"
+    }
+  ],
+  "can_admins_bypass": true,
+  "deployment_branch_policy": {
+    "protected_branches": false,
+    "custom_branch_policies": true
+  },
+  "branch_policies": [
+    {
+      "name": "examen-transversal",
+      "type": "branch"
+    }
+  ],
+  "observed_at_utc": "2026-12-09T17:24:41.915706+00:00"
+}

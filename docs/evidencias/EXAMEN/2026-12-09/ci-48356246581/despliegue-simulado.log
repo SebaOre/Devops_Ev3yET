@@ -1,0 +1,37 @@
+gateway-1       | 2026-12-09T17:07:07.779413635Z GET / status=200 upstream=172.18.0.2:8000
+gateway-1       | 2026-12-09T17:07:07.781730861Z GET /health status=200 upstream=172.18.0.2:8000
+gateway-1       | 2026-12-09T17:07:07.786804461Z GET /users/ status=200 upstream=172.18.0.2:8000
+gateway-1       | 2026-12-09T17:07:07.799856174Z GET /stats status=200 upstream=172.18.0.3:8001
+gateway-1       | 2026-12-09T17:07:07.808656203Z POST /users/ status=201 upstream=172.18.0.2:8000
+gateway-1       | 2026-12-09T17:07:07.815242514Z POST /users/ status=201 upstream=172.18.0.2:8000
+gateway-1       | 2026-12-09T17:07:07.818065083Z GET /users/1 status=200 upstream=172.18.0.2:8000
+gateway-1       | 2026-12-09T17:07:07.823028817Z GET /stats status=200 upstream=172.18.0.3:8001
+gateway-1       | 2026-12-09T17:07:07.829006468Z PUT /users/2 status=200 upstream=172.18.0.2:8000
+gateway-1       | 2026-12-09T17:07:07.833462494Z GET /stats status=200 upstream=172.18.0.3:8001
+gateway-1       | 2026-12-09T17:07:13.721553474Z GET /stats status=200 upstream=172.18.0.3:8001
+gateway-1       | 2026-12-09T17:07:13.725317715Z GET /users/ status=200 upstream=172.18.0.2:8000
+gateway-1       | 2026-12-09T17:07:13.731858885Z DELETE /users/1 status=204 upstream=172.18.0.2:8000
+gateway-1       | 2026-12-09T17:07:13.735906838Z DELETE /users/2 status=204 upstream=172.18.0.2:8000
+gateway-1       | 2026-12-09T17:07:13.740815101Z GET /stats status=200 upstream=172.18.0.3:8001
+estadisticas-1  | 2026-12-09T17:06:57.425321560Z INFO:     Started server process [7]
+estadisticas-1  | 2026-12-09T17:06:57.425377815Z INFO:     Waiting for application startup.
+estadisticas-1  | 2026-12-09T17:06:57.425661721Z INFO:     Application startup complete.
+estadisticas-1  | 2026-12-09T17:06:57.425928211Z INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+estadisticas-1  | 2026-12-09T17:07:01.640084316Z INFO:     127.0.0.1:46992 - "GET /health HTTP/1.1" 200 OK
+usuarios-1      | 2026-12-09T17:07:09.580911568Z INFO:     Started server process [7]
+usuarios-1      | 2026-12-09T17:07:09.580996005Z INFO:     Waiting for application startup.
+usuarios-1      | 2026-12-09T17:07:09.582600280Z INFO:     Application startup complete.
+usuarios-1      | 2026-12-09T17:07:09.582870817Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+usuarios-1      | 2026-12-09T17:07:13.480915520Z INFO:     127.0.0.1:48616 - "GET /health HTTP/1.1" 200 OK
+usuarios-1      | 2026-12-09T17:07:13.720156895Z INFO:     172.18.0.3:38812 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+usuarios-1      | 2026-12-09T17:07:13.725053100Z INFO:     172.18.0.4:34110 - "GET /users/ HTTP/1.1" 200 OK
+usuarios-1      | 2026-12-09T17:07:13.731336941Z INFO:     172.18.0.4:34110 - "DELETE /users/1 HTTP/1.1" 204 No Content
+usuarios-1      | 2026-12-09T17:07:13.735674101Z INFO:     172.18.0.4:34110 - "DELETE /users/2 HTTP/1.1" 204 No Content
+usuarios-1      | 2026-12-09T17:07:13.739674453Z INFO:     172.18.0.3:38820 - "GET /users/?skip=0&limit=100 HTTP/1.1" 200 OK
+estadisticas-1  | 2026-12-09T17:07:07.003114641Z INFO:     127.0.0.1:42350 - "GET /health HTTP/1.1" 200 OK
+estadisticas-1  | 2026-12-09T17:07:07.799619577Z INFO:     172.18.0.4:53568 - "GET /stats HTTP/1.1" 200 OK
+estadisticas-1  | 2026-12-09T17:07:07.822791969Z INFO:     172.18.0.4:53568 - "GET /stats HTTP/1.1" 200 OK
+estadisticas-1  | 2026-12-09T17:07:07.833081078Z INFO:     172.18.0.4:53568 - "GET /stats HTTP/1.1" 200 OK
+estadisticas-1  | 2026-12-09T17:07:12.315758760Z INFO:     127.0.0.1:42362 - "GET /health HTTP/1.1" 200 OK
+estadisticas-1  | 2026-12-09T17:07:13.721291749Z INFO:     172.18.0.4:53576 - "GET /stats HTTP/1.1" 200 OK
+estadisticas-1  | 2026-12-09T17:07:13.740571704Z INFO:     172.18.0.4:53576 - "GET /stats HTTP/1.1" 200 OK

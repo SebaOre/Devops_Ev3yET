@@ -1,0 +1,59 @@
+{
+  "metrics": [
+    [
+      "DOY0101/Examen",
+      "NodeMemory",
+      "Repository",
+      "SebaOre/Devops_Ev-2",
+      "Branch",
+      "examen-transversal",
+      "Node",
+      "control-plane",
+      {
+        "label": "control-plane"
+      }
+    ],
+    [
+      "DOY0101/Examen",
+      "NodeMemory",
+      "Repository",
+      "SebaOre/Devops_Ev-2",
+      "Branch",
+      "examen-transversal",
+      "Node",
+      "worker",
+      {
+        "label": "worker"
+      }
+    ],
+    [
+      "DOY0101/Examen",
+      "NodeMemory",
+      "Repository",
+      "SebaOre/Devops_Ev-2",
+      "Branch",
+      "examen-transversal",
+      "Node",
+      "worker2",
+      {
+        "label": "worker2"
+      }
+    ]
+  ],
+  "view": "timeSeries",
+  "stat": "Average",
+  "period": 60,
+  "region": "us-east-1",
+  "start": "2026-12-09T14:13:00-03:00",
+  "end": "2026-12-09T14:19:00-03:00",
+  "width": 1200,
+  "height": 380,
+  "yAxis": {
+    "left": {
+      "min": 0
+    }
+  },
+  "title": "Memoria de nodos (bytes) - muestras de la ejecucion 48356246581",
+  "theme": "light",
+  "timezone": "+0000"
+}

@@ -1,0 +1,213 @@
+{
+  "schema_version": 2,
+  "revision": "991fd1afc4e5fd4f83fea48e98d2b8286c4f06d4",
+  "run_id": "48356246581",
+  "timestamp_utc": "2026-12-09T17:20:54.429846+00:00",
+  "required_jobs": [
+    "validate",
+    "secrets",
+    "sonar",
+    "metrics",
+    "build",
+    "acceptance",
+    "kubernetes",
+    "publish"
+  ],
+  "jobs": {
+    "validate": "success",
+    "secrets": "success",
+    "sonar": "success",
+    "build": "success",
+    "acceptance": "success",
+    "publish": "success",
+    "kubernetes": "success",
+    "metrics": "success"
+  },
+  "failed_required_jobs": [],
+  "status": "passed",
+  "evidence_sha256": [
+    {
+      "path": "cloudwatch.json",
+      "sha256": "0aab244d11a10b79566e0457bde5d5b18d63067e2bf9277f397acaa9ee3c3a01"
+    },
+    {
+      "path": "coverage.xml",
+      "sha256": "6bdce801e662b701985d415002f8bf4b4f99eb413ecf5d5ed940d3f350b0dc63"
+    },
+    {
+      "path": "dashboard.html",
+      "sha256": "108409f9e4c93c6356779e76f0b51d842fcfb27442ac033f2b3389ad091d414d"
+    },
+    {
+      "path": "despliegue-simulado.containers.json",
+      "sha256": "9936d855e207e4ce5110ad21f3da767d098ec6edf78312067e6ad673a93e4b63"
+    },
+    {
+      "path": "despliegue-simulado.json",
+      "sha256": "7a87ae1455489349a29b8e17ad8184d7efe602fd486381a3185ab8d118ba0760"
+    },
+    {
+      "path": "despliegue-simulado.log",
+      "sha256": "6f82558959c2a5499ad8608e689cf5a5541fa946da14e0df24d2a094a3db8c0f"
+    },
+    {
+      "path": "estadisticas-kubernetes.log",
+      "sha256": "6e7076db0f7d95a2e6304c5da58b1691b77838bb7d32b0f20fdab252ae476f2d"
+    },
+    {
+      "path": "gitleaks-autoprueba.json",
+      "sha256": "8aa373dbf2d8f40896eebcfc4bea43b8b6acee88723d2943529c18a861434ce5"
+    },
+    {
+      "path": "gitleaks.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "herramientas-gitleaks.json",
+      "sha256": "e4e31d05a14a95bd759e0a79d40b005b9565cca02b6f7d2fa3e90dd30a4ffd40"
+    },
+    {
+      "path": "herramientas-kind-kubectl-istioctl.json",
+      "sha256": "0eaa7d0ef6d9bef2c45c277df47a90feaacefa1b2cfc33d1f969307b40b4f08d"
+    },
+    {
+      "path": "herramientas-trivy.json",
+      "sha256": "4e22cab065b569c3d8ba38b130fde464115924405cb3944650d22671977db448"
+    },
+    {
+      "path": "kiali-grafo.json",
+      "sha256": "8c41c5e882a58a372aee00e89f88c2bc35a26f12b3b037ee7625467ba7e1d713"
+    },
+    {
+      "path": "kubernetes-eventos-sistema.log",
+      "sha256": "869b0685d2ad80099750212d3420973bc9a441c78336f924a67e58a2cd10ca58"
+    },
+    {
+      "path": "kubernetes-eventos.log",
+      "sha256": "88bc11fd15a09c32a6ff6159b800fa80aa094a0c2561d85d5ca4eaa443e8fe4e"
+    },
+    {
+      "path": "kubernetes-pods-diagnostico.log",
+      "sha256": "8cab9d4f2fdc7dbe7126c9947aee70ef982bad5b10f320f05722aa914167aed8"
+    },
+    {
+      "path": "kubernetes.json",
+      "sha256": "6b59df7463175b4b05fdce681d842c214b9957c4db0744c7fe5f5d2def2420c0"
+    },
+    {
+      "path": "metricas-pipeline.json",
+      "sha256": "867b489e99188dd8b6597977c337dcf478be608906f22b11c75b022cff4579bb"
+    },
+    {
+      "path": "pip-audit-entorno.json",
+      "sha256": "cfcd9503121b1f89ae11eb86896741395dfd11dfa3cc18871cdbbdee7cc4e15c"
+    },
+    {
+      "path": "pip-audit-estadisticas.json",
+      "sha256": "764fcb1522f30b2580092c50b21a1e1fd8451c64dd16fbd0ab8d6f731191c5c3"
+    },
+    {
+      "path": "pip-audit-usuarios.json",
+      "sha256": "4d318883e5777884dd73fdf79b76501a7735e9423a82b0f098967dac39021478"
+    },
+    {
+      "path": "prometheus-metricas.json",
+      "sha256": "02da321738d7780728c1b791e2bb4a3bcff20973487e8785e320a60da0da1821"
+    },
+    {
+      "path": "publicacion.json",
+      "sha256": "d99f92e280c34fdbd410c67dbbe9b0e4cd3f3a6feae14a3170a907a40c23d1a4"
+    },
+    {
+      "path": "pytest.xml",
+      "sha256": "bfc002a5ad3e6fa7ea091807a923438b3385f3eb0df83355a1f473c2b359f80c"
+    },
+    {
+      "path": "sbom-estadisticas.cdx.json",
+      "sha256": "3578e75691e0f2dac5f34fffb880d459c9de271f5ff7b0ebc239976c9d6a17b5"
+    },
+    {
+      "path": "sbom-gateway.cdx.json",
+      "sha256": "23bd4fcc813dd1103f5adca19e5b74eff4b4429b44517d541cc8f1a93c8ac0a5"
+    },
+    {
+      "path": "sbom-usuarios.cdx.json",
+      "sha256": "10cf4de964f77614a7746ea8c927a1b601694f6fa7056cba5cbf168fd2ae114e"
+    },
+    {
+      "path": "seguridad-imagenes.json",
+      "sha256": "0dd10ff2e423e77ce1eb60854c3ae77c5e6ef94b83733b008534670baa466dd2"
+    },
+    {
+      "path": "seguridad-secretos.json",
+      "sha256": "89bb6000b8e4845498c57d59ea342fa2ce039e7f215f4d05299e53b8367f9477"
+    },
+    {
+      "path": "sonarqube-hotspots.json",
+      "sha256": "a8bc8ca42c6c8b09e21b7641f5d2eeb5f652c422b68af1d98e998047b1671631"
+    },
+    {
+      "path": "sonarqube-issues.json",
+      "sha256": "6a9d6d9f9e964bacfb3676b9d59f740213c4a25eb59fd8488a3d4f17c327dcaa"
+    },
+    {
+      "path": "sonarqube-quality-gate.json",
+      "sha256": "e0a1d732af06d6e34e41d914819020826c46c58ccca77a26958303ca73a2736a"
+    },
+    {
+      "path": "trivy-estadisticas.json",
+      "sha256": "6751b26cb8113a4283d355c656f8cd04c60e7d959c4b16744104d112414ae1ea"
+    },
+    {
+      "path": "trivy-gateway.json",
+      "sha256": "8a942f8b6b92c52d6a1c97914aee5fda38e65e7cd028e7d6e30bff0ae4efab02"
+    },
+    {
+      "path": "trivy-usuarios.json",
+      "sha256": "575c5c71c5773878e1b0e1be5d485ca5d97949745766ddd8f7aadf6aad740a5f"
+    },
+    {
+      "path": "usuarios-kubernetes.log",
+      "sha256": "e6edf90a2d193339e315dff4d014c44f5d6dbe96371c0a2fcd57343cacd521a6"
+    }
+  ],
+  "reference": "NIST SP 800-218 SSDF v1.1; correspondencia tecnica, sin certificacion",
+  "controls": {
+    "PO.3": [
+      "validate",
+      "secrets",
+      "build"
+    ],
+    "PO.4": [
+      "validate",
+      "secrets",
+      "sonar",
+      "metrics",
+      "build",
+      "acceptance",
+      "kubernetes",
+      "publish"
+    ],
+    "PS.2": [
+      "build",
+      "acceptance"
+    ],
+    "PS.3": [
+      "build",
+      "publish"
+    ],
+    "PW.7": [
+      "sonar"
+    ],
+    "PW.8": [
+      "validate",
+      "acceptance",
+      "kubernetes"
+    ],
+    "RV.1": [
+      "validate",
+      "secrets",
+      "build"
+    ]
+  }
+}

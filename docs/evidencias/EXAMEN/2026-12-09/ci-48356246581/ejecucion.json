@@ -1,0 +1,439 @@
+{
+  "id": 48356246581,
+  "commit": "991fd1afc4e5fd4f83fea48e98d2b8286c4f06d4",
+  "rama": "examen-transversal",
+  "estado": "success",
+  "url": "https://github.com/SebaOre/Devops_Ev-2/actions/runs/48356246581",
+  "creado": "2026-12-09T17:00:45Z",
+  "actualizado": "2026-12-09T17:21:00Z",
+  "jobs": [
+    {
+      "nombre": "Secretos y autoprueba del detector",
+      "resultado": "success",
+      "inicio": "2026-12-09T17:02:00Z",
+      "fin": "2026-12-09T17:02:14Z",
+      "pasos": [
+        {
+          "nombre": "Set up job",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/checkout@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/setup-python@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Instalar Gitleaks con SHA-256 verificado",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Escanear el historial y comprobar el rechazo de un canario",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/upload-artifact@v7",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Post Run actions/setup-python@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Post Run actions/checkout@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Complete job",
+          "resultado": "success"
+        }
+      ]
+    },
+    {
+      "nombre": "Pruebas en contenedor y dependencias",
+      "resultado": "success",
+      "inicio": "2026-12-09T17:02:00Z",
+      "fin": "2026-12-09T17:02:42Z",
+      "pasos": [
+        {
+          "nombre": "Set up job",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/checkout@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/setup-python@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Determinar el alcance de la entrega",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Construir el entorno reproducible de pruebas",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Ejecutar pruebas unitarias y de integracion en el contenedor",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Auditar los servicios y el entorno de herramientas",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/upload-artifact@v7",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Post Run actions/setup-python@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Post Run actions/checkout@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Complete job",
+          "resultado": "success"
+        }
+      ]
+    },
+    {
+      "nombre": "SonarQube - Quality Gate",
+      "resultado": "success",
+      "inicio": "2026-12-09T17:02:45Z",
+      "fin": "2026-12-09T17:04:55Z",
+      "pasos": [
+        {
+          "nombre": "Set up job",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/checkout@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/setup-python@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/download-artifact@v8",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Preparar Elasticsearch en el runner temporal",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Analizar el codigo y exigir cobertura y seguridad",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/upload-artifact@v7",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Post Run actions/setup-python@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Post Run actions/checkout@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Complete job",
+          "resultado": "success"
+        }
+      ]
+    },
+    {
+      "nombre": "Construir y escanear imagenes",
+      "resultado": "success",
+      "inicio": "2026-12-09T17:04:58Z",
+      "fin": "2026-12-09T17:06:33Z",
+      "pasos": [
+        {
+          "nombre": "Set up job",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/checkout@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/setup-python@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Validar Compose y construir las dos imagenes",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Instalar Trivy con SHA-256 verificado",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Escanear aplicaciones y proxy, generar SBOM y aplicar la politica",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/upload-artifact@v7",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/upload-artifact@v7",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Post Run actions/setup-python@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Post Run actions/checkout@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Complete job",
+          "resultado": "success"
+        }
+      ]
+    },
+    {
+      "nombre": "Aceptacion previa a la promocion",
+      "resultado": "success",
+      "inicio": "2026-12-09T17:06:36Z",
+      "fin": "2026-12-09T17:07:19Z",
+      "pasos": [
+        {
+          "nombre": "Set up job",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/checkout@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/setup-python@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/download-artifact@v8",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Verificar frontend, CRUD, comunicacion, persistencia y limpieza",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/upload-artifact@v7",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Post Run actions/setup-python@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Post Run actions/checkout@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Complete job",
+          "resultado": "success"
+        }
+      ]
+    },
+    {
+      "nombre": "Publicar imagenes en Docker Hub",
+      "resultado": "success",
+      "inicio": "2026-12-09T17:07:23Z",
+      "fin": "2026-12-09T17:07:59Z",
+      "pasos": [
+        {
+          "nombre": "Set up job",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/checkout@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/setup-python@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/download-artifact@v8",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Publicar exactamente las imagenes aprobadas",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/upload-artifact@v7",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Post Run actions/setup-python@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Post Run actions/checkout@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Complete job",
+          "resultado": "success"
+        }
+      ]
+    },
+    {
+      "nombre": "Kubernetes, escalado y observabilidad",
+      "resultado": "success",
+      "inicio": "2026-12-09T17:11:33Z",
+      "fin": "2026-12-09T17:18:38Z",
+      "pasos": [
+        {
+          "nombre": "Set up job",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/checkout@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/setup-python@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Instalar el parser YAML fijado por hash",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Instalar kind, kubectl e Istio con SHA-256 verificado",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/download-artifact@v8",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/download-artifact@v8",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Desplegar, comprobar mTLS, HPA, fallo HTTP y recuperacion",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/upload-artifact@v7",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Post Run actions/setup-python@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Post Run actions/checkout@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Complete job",
+          "resultado": "success"
+        }
+      ]
+    },
+    {
+      "nombre": "Metricas del pipeline",
+      "resultado": "success",
+      "inicio": "2026-12-09T17:18:42Z",
+      "fin": "2026-12-09T17:20:34Z",
+      "pasos": [
+        {
+          "nombre": "Set up job",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/checkout@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/setup-python@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/download-artifact@v8",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Generar dashboard con tiempos, cobertura, errores y HTTP observado",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Publicar en CloudWatch las metricas y eventos del examen",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/upload-artifact@v7",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Post Run actions/setup-python@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Post Run actions/checkout@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Complete job",
+          "resultado": "success"
+        }
+      ]
+    },
+    {
+      "nombre": "Comprobar entrega",
+      "resultado": "success",
+      "inicio": "2026-12-09T17:20:38Z",
+      "fin": "2026-12-09T17:20:59Z",
+      "pasos": [
+        {
+          "nombre": "Set up job",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/checkout@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/download-artifact@v8",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/download-artifact@v8",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Exigir las comprobaciones obligatorias y respetar los bloqueos",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Run actions/upload-artifact@v7",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Post Run actions/checkout@v6",
+          "resultado": "success"
+        },
+        {
+          "nombre": "Complete job",
+          "resultado": "success"
+        }
+      ]
+    }
+  ]
+}

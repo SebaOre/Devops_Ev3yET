@@ -1,0 +1,148 @@
+{
+  "requests": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "destination_workload": "estadisticas",
+            "response_code": "200",
+            "source_workload": "istio-ingressgateway"
+          },
+          "value": [
+            1796836711.693,
+            "115"
+          ]
+        },
+        {
+          "metric": {
+            "destination_workload": "usuarios",
+            "response_code": "200",
+            "source_workload": "istio-ingressgateway"
+          },
+          "value": [
+            1796836711.693,
+            "8"
+          ]
+        },
+        {
+          "metric": {
+            "destination_workload": "usuarios",
+            "response_code": "201",
+            "source_workload": "istio-ingressgateway"
+          },
+          "value": [
+            1796836711.693,
+            "2"
+          ]
+        },
+        {
+          "metric": {
+            "destination_workload": "usuarios",
+            "response_code": "200",
+            "source_workload": "estadisticas"
+          },
+          "value": [
+            1796836711.693,
+            "112"
+          ]
+        },
+        {
+          "metric": {
+            "destination_workload": "estadisticas",
+            "response_code": "503",
+            "source_workload": "istio-ingressgateway"
+          },
+          "value": [
+            1796836711.693,
+            "4"
+          ]
+        },
+        {
+          "metric": {
+            "destination_workload": "usuarios",
+            "response_code": "204",
+            "source_workload": "istio-ingressgateway"
+          },
+          "value": [
+            1796836711.693,
+            "4"
+          ]
+        },
+        {
+          "metric": {
+            "destination_workload": "unknown",
+            "response_code": "503",
+            "source_workload": "estadisticas"
+          },
+          "value": [
+            1796836711.693,
+            "3"
+          ]
+        },
+        {
+          "metric": {
+            "destination_workload": "unknown",
+            "response_code": "500",
+            "source_workload": "istio-ingressgateway"
+          },
+          "value": [
+            1796836711.693,
+            "5"
+          ]
+        }
+      ]
+    }
+  },
+  "mtls": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1796836711.695,
+            "118"
+          ]
+        }
+      ]
+    }
+  },
+  "latency_p95": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "destination_workload": "estadisticas"
+          },
+          "value": [
+            1796836711.697,
+            "43.92303696275187"
+          ]
+        },
+        {
+          "metric": {
+            "destination_workload": "usuarios"
+          },
+          "value": [
+            1796836711.697,
+            "4.845384217169436"
+          ]
+        },
+        {
+          "metric": {
+            "destination_workload": "unknown"
+          },
+          "value": [
+            1796836711.697,
+            "NaN"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "cpu-nodos-control-plane": {
+    "Label": "NodeCpuMillicores",
+    "Datapoints": [
+      {
+        "Timestamp": "2026-12-09T14:14:00-03:00",
+        "Average": 87.588799,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-09T14:18:00-03:00",
+        "Average": 85.888899,
+        "Unit": "Count"
+      }
+    ]
+  },
+  "cpu-nodos-worker": {
+    "Label": "NodeCpuMillicores",
+    "Datapoints": [
+      {
+        "Timestamp": "2026-12-09T14:14:00-03:00",
+        "Average": 329.552613,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-09T14:18:00-03:00",
+        "Average": 35.845923,
+        "Unit": "Count"
+      }
+    ]
+  },
+  "cpu-nodos-worker2": {
+    "Label": "NodeCpuMillicores",
+    "Datapoints": [
+      {
+        "Timestamp": "2026-12-09T14:14:00-03:00",
+        "Average": 354.194183,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-09T14:18:00-03:00",
+        "Average": 31.380409,
+        "Unit": "Count"
+      }
+    ]
+  },
+  "memoria-nodos-control-plane": {
+    "Label": "NodeMemory",
+    "Datapoints": [
+      {
+        "Timestamp": "2026-12-09T14:18:00-03:00",
+        "Average": 875294720.0,
+        "Unit": "Bytes"
+      },
+      {
+        "Timestamp": "2026-12-09T14:14:00-03:00",
+        "Average": 861683712.0,
+        "Unit": "Bytes"
+      }
+    ]
+  },
+  "memoria-nodos-worker": {
+    "Label": "NodeMemory",
+    "Datapoints": [
+      {
+        "Timestamp": "2026-12-09T14:18:00-03:00",
+        "Average": 495398912.0,
+        "Unit": "Bytes"
+      },
+      {
+        "Timestamp": "2026-12-09T14:14:00-03:00",
+        "Average": 498446336.0,
+        "Unit": "Bytes"
+      }
+    ]
+  },
+  "memoria-nodos-worker2": {
+    "Label": "NodeMemory",
+    "Datapoints": [
+      {
+        "Timestamp": "2026-12-09T14:18:00-03:00",
+        "Average": 526995456.0,
+        "Unit": "Bytes"
+      },
+      {
+        "Timestamp": "2026-12-09T14:14:00-03:00",
+        "Average": 513871872.0,
+        "Unit": "Bytes"
+      }
+    ]
+  },
+  "pipeline-BuildDuration": {
+    "Label": "BuildDuration",
+    "Datapoints": [
+      {
+        "Timestamp": "2026-12-09T14:18:00-03:00",
+        "Maximum": 95.0,
+        "Unit": "Seconds"
+      }
+    ]
+  },
+  "pipeline-Coverage": {
+    "Label": "Coverage",
+    "Datapoints": [
+      {
+        "Timestamp": "2026-12-09T14:18:00-03:00",
+        "Maximum": 99.6,
+        "Unit": "Percent"
+      }
+    ]
+  },
+  "pipeline-FailedJobs": {
+    "Label": "FailedJobs",
+    "Datapoints": [
+      {
+        "Timestamp": "2026-12-09T14:18:00-03:00",
+        "Maximum": 0.0,
+        "Unit": "Count"
+      }
+    ]
+  },
+  "pipeline-HttpAvailability": {
+    "Label": "HttpAvailability",
+    "Datapoints": [
+      {
+        "Timestamp": "2026-12-09T14:18:00-03:00",
+        "Maximum": 100.0,
+        "Unit": "Percent"
+      }
+    ]
+  },
+  "pipeline-ControlledHttpErrors": {
+    "Label": "ControlledHttpErrors",
+    "Datapoints": [
+      {
+        "Timestamp": "2026-12-09T14:17:00-03:00",
+        "Maximum": 5.0,
+        "Unit": "Count"
+      }
+    ]
+  }
+}

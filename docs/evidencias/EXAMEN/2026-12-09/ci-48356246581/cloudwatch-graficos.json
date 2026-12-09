@@ -1,0 +1,16 @@
+{
+  "run_id": "48356246581",
+  "exported_at_utc": "2026-12-09T17:28:15.457283+00:00",
+  "images": {
+    "cloudwatch-cpu-nodos.png": {
+      "source": "AWS CloudWatch GetMetricWidgetImage",
+      "widget": "widget-cpu-nodos.json",
+      "sha256": "80667a709fc4dbb92a0c764f3993689f40050d5130f53315fa888f73e61bcdef"
+    },
+    "cloudwatch-memoria-nodos.png": {
+      "source": "AWS CloudWatch GetMetricWidgetImage",
+      "widget": "widget-memoria-nodos.json",
+      "sha256": "3fc2e69b7721bb752df5bcc7f7ca6282adbe5ec0d36ddf5b4fe5df41061f3252"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "revision": "991fd1afc4e5fd4f83fea48e98d2b8286c4f06d4",
+  "run_id": "48356246581",
+  "checked_at_utc": "2026-12-09T17:11:24.570852+00:00",
+  "images": {
+    "usuarios": {
+      "url": "https://hub.docker.com/r/sebaore13/devops-usuarios/tags",
+      "tag": "991fd1afc4e5fd4f83fea48e98d2b8286c4f06d4-48356246581-1",
+      "digest": "sha256:75129012a4d571875151d5aebaf3bc21a267012d045def881aa08ca4477aa97c",
+      "last_updated": "2026-12-09T17:07:48.652928Z",
+      "matched": true
+    },
+    "estadisticas": {
+      "url": "https://hub.docker.com/r/sebaore13/devops-estadisticas/tags",
+      "tag": "991fd1afc4e5fd4f83fea48e98d2b8286c4f06d4-48356246581-1",
+      "digest": "sha256:fc89f5032cf508d33bc3ee4c8a441d8b7fd776fad64c89823c89c5b9c3d73a6f",
+      "last_updated": "2026-12-09T17:07:54.396214Z",
+      "matched": true
+    }
+  }
+}

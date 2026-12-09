@@ -9,11 +9,14 @@ on:
       - "codex/**"
       - "refactor/**"
       - "ep3/**"
+      - examen-transversal
+      - "hotfix/**"
 
   pull_request:
     branches:
       - main
       - develop
+      - examen-transversal
 
   workflow_dispatch:
 

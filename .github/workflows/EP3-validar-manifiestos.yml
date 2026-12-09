@@ -9,6 +9,8 @@ on:
       - "codex/**"
       - "refactor/**"
       - "ep3/**"
+      - examen-transversal
+      - "hotfix/**"
     paths:
       - "k8s/**"
       - ".github/workflows/EP3-validar-manifiestos.yml"

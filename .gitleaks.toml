@@ -1,0 +1,21 @@
+title = "Controles de secretos del examen"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+  [[rules.allowlists]]
+  description = "Huella publica de firma Python, incluida por la imagen oficial en los reportes Trivy"
+  condition = "AND"
+  regexTarget = "secret"
+  paths = ['''^docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/trivy-(usuarios|estadisticas)\.json$''']
+  regexes = ['''^A035C8C19219BA821ECEA86B64E628F8D684696D$''']
+
+  [[rules.allowlists]]
+  description = "SHA-256 verificado del archivo seguridad-secretos.json de la ejecucion 48348603527"
+  condition = "AND"
+  regexTarget = "secret"
+  paths = ['''^docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/auditoria-entrega\.json$''']
+  regexes = ['''^9b8315d1072af68baeb914224b9a203222d87eb8e270fa2e5308f60c771c425c$''']

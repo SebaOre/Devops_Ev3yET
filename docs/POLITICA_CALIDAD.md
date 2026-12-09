@@ -22,6 +22,12 @@ Los canarios y las cargas controladas se identifican como pruebas. Sus resultado
 no se presentan como incidentes espontáneos, benchmarks ni métricas de producción
 continua. Las métricas HTTP finales se calculan sobre sus muestras observadas.
 
+Las excepciones de [Gitleaks](../.gitleaks.toml) se limitan a valores y rutas
+exactos: la huella pública de firma utilizada por la
+[imagen oficial de Python](https://github.com/docker-library/python/blob/master/3.11/slim-trixie/Dockerfile)
+y el SHA-256 comprobado de un reporte de auditoría. Se mantienen las reglas
+predeterminadas y la autoprueba de rechazo del canario.
+
 ## Integridad y acceso
 
 Las dependencias se instalan con hashes y wheels. Los binarios externos y los

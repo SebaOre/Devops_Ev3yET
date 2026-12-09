@@ -142,9 +142,9 @@ y [estadísticas](https://hub.docker.com/r/sebaore13/devops-estadisticas/tags).
 La etiqueta contiene commit, ejecución e intento. Kubernetes utilizó las
 referencias por digest conservadas en el [comprobante de publicación](docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/publicacion.json).
 
-El [dashboard de la ejecución](https://sebaore.github.io/Devops_Ev-2/) presenta
-tiempos, cobertura, estados de los jobs y muestras HTTP. Su [HTML versionado](docs/index.html)
-y los [datos originales](docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/metricas-pipeline.json) permiten comprobar
+El [dashboard HTML de la ejecución](docs/index.html) presenta tiempos,
+cobertura, estados de los jobs y muestras HTTP. Se conserva en el repositorio
+y en los artefactos de Actions. Los [datos originales](docs/evidencias/EXAMEN/2026-12-09/ci-48348603527/metricas-pipeline.json) permiten comprobar
 el origen de cada indicador.
 
 La ejecución acreditada utilizó `examen-pruebas`. El paso de CloudWatch estuvo

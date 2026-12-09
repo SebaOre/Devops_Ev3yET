@@ -285,13 +285,24 @@ def main():
             for _ in range(5):
                 ensure(request(ingress, '/stats', headers={'x-examen-fallo': 'enabled'})[0] == 500,
                        'La regla de fallo no produjo el HTTP 500 esperado')
+            phase = 'observabilidad'
+            # Kiali calcula tasas: necesita trafico reciente entre dos scrapes.
+            for _ in range(30):
+                ensure(request(ingress, '/stats')[0] == 200, 'Fallo el trafico de observabilidad')
+                time.sleep(1)
             time.sleep(20)
             kiali = forward('istio-system', 'kiali', 20001)
-            graph_url = '/kiali/api/namespaces/graph?' + urlencode({'namespaces': NAMESPACE, 'duration': '60s',
+            graph_url = '/kiali/api/namespaces/graph?' + urlencode({'namespaces': NAMESPACE, 'duration': '300s',
                 'graphType': 'app', 'injectServiceNodes': 'true', 'appenders': 'deadNode,sidecarsCheck,serviceEntry,istio'})
             with urlopen(kiali + graph_url, timeout=30) as response:
                 graph = json.load(response)
             save('kiali-grafo.json', graph)
+            elements = graph.get('elements', {})
+            apps = {node.get('data', {}).get('app') for node in elements.get('nodes', [])}
+            ensure({'usuarios', 'estadisticas'} <= apps and elements.get('edges'),
+                   'Kiali no acredito la comunicacion entre usuarios y estadisticas')
+            record['kiali'] = {'nodes': len(elements['nodes']), 'edges': len(elements['edges']),
+                              'observed_apps': sorted(app for app in apps if app)}
         finally:
             apply([route])
         phase = 'verificacion-final'
